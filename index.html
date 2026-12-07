@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavanya Krishna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, scholarly, a little wry — an anatomy atlas about one person.
+   IDEA: a 19th-century anatomical plate; the reader turns from the figure to the dissection.
+   PICTURE: an engraved figure at her desk; scroll pushes in, the skull lifts, a real brain turns in the light.
+   COLOUR and TYPE: bone paper, iron-gall ink, one carmine annotation colour; Cormorant + EB Garamond.
+   LAYOUT: one sticky plate for the journey; leader-line callouts in the margins; region pages as book leaves. */
+:root{color-scheme:light;
+ /* Palette: burgundy #7B1E2B, black #1F1C1B, beige #D8BE98.
+    Page paper is beige lightened (#EDE2D1); the contact band uses beige itself; hover surface #E4D2B7.
+    Burgundy is the one accent (labels, highlights, main button); #5F1D26 for hover; #DCC5B8 for the region wash.
+    Contrast on paper: black 13.2, secondary #564D40 6.5, burgundy 8.0; on beige: black 9.5, secondary 4.6, burgundy 5.7. */
+ --paper:#ede2d1;--paper2:#d8be98;--hover:#e4d2b7;--ink:#1f1c1b;--ink2:#564d40;--rule:#af9a7c;--red:#7b1e2b;--red7:#5f1d26;--red1:#dcc5b8;
+ /* Type scale: 14 meta, 17 body, 20 labels, 26 subheads, 36-48 section titles, 56-64 name. Italic only for the figure caption, as in a printed book.
+    Rules: an ink rule opens a block, a pale rule divides items. One easing curve: cubic-bezier(.22,1,.36,1). */
+ --ease:cubic-bezier(.22,1,.36,1);--gut:clamp(24px,5vw,80px)}
+@media (max-width:599px){:root{--gut:20px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:var(--nav-pad,2px) var(--gut);background:var(--red);color:var(--paper2);border-bottom:3px solid #651823}
+.mark{font:600 var(--fs-mark,18px)/1 "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.01em}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:var(--fs-navlink,16px);transition:color 160ms var(--ease)}
+.nav nav a:hover{color:var(--paper)}
+.nav :focus-visible,.sheet .bar :focus-visible{outline-color:var(--paper2)}
+#journey{position:relative;height:520vh}html.phone #journey{height:1000vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+#view{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--T,0px) var(--R,0px) var(--B,0px) var(--L,0px))}
+#frame{position:absolute;pointer-events:none}
+#plate{position:absolute;left:0;top:0;width:1459px;height:2576px;transform-origin:0 0;will-change:transform}
+#plate img{display:block;width:1459px;height:2576px}
+#plate svg{position:absolute;inset:0;width:100%;height:100%}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.intro{position:absolute;left:var(--pad,48px);top:calc(var(--nav,68px) + var(--sp-top,clamp(32px,9vh,112px)));width:var(--iw,360px);display:flex;flex-direction:column;gap:0}
+.intro .skip{margin:14px 0 0;color:var(--ink2);font-size:13px;line-height:1.5}.intro .skip a{color:var(--red);text-decoration:none}.intro .skip a:hover{text-decoration:underline;text-underline-offset:4px}
+.intro>.plate-no{margin-bottom:var(--sp-label,12px)}.intro>h1{margin-bottom:var(--sp-name,36px)}.intro>.meta{margin-bottom:var(--sp-meta,37px)}
+.intro .plate-no{font-size:clamp(17px,1.2vw,20px)}
+.plate-no{margin:0;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--red)}
+h1{margin:0;font:500 clamp(36px,3.8vw,64px)/1.04 "Cormorant Garamond",serif;text-wrap:balance}
+.intro .meta{display:flex;flex-direction:column;gap:var(--sp-lines,4px)}
+.intro .loc{margin:0;display:flex;align-items:center;gap:8px;font-size:var(--fs-meta,14px);font-style:italic;color:var(--ink)}.intro .loc svg{color:var(--red);flex:none}
+.intro p.lede{margin:0;font-size:var(--fs-lede,17px);line-height:var(--lh-lede,1.55);color:var(--ink2);max-width:40ch}
+.caption{pointer-events:none;position:absolute;left:var(--pad,48px);bottom:24px;width:var(--iw,340px);margin:0;font-style:italic;font-size:var(--fs-cap,12px);line-height:1.45;color:var(--ink2)}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:0;min-height:44px;justify-content:center;padding:4px 8px;border:0;background:none;cursor:pointer;text-align:left;pointer-events:auto;opacity:0}
+.lab.r{text-align:right}.lab.c{text-align:center}
+.lab b{font:500 clamp(17px,1.25vw,22px)/1.15 "Cormorant Garamond",serif;color:var(--red);text-decoration:underline 1px transparent;text-underline-offset:4px;transition:color 160ms var(--ease),text-decoration-color 160ms var(--ease)}
+.lab em{font-size:14px;font-style:normal;color:var(--ink2)}
+
+.lab:hover b,.lab.on b{color:var(--red7);text-decoration-color:currentColor}
+.lab{transition:opacity 160ms var(--ease)}
+.fig2{position:absolute;left:var(--pad,48px);bottom:32px;opacity:0;pointer-events:none;display:flex;flex-direction:column;gap:8px;max-width:360px}
+.stage.vs .intro{top:auto;bottom:24px;width:auto;right:var(--pad,20px)}.stage.vs .caption{display:none}
+.stage.vs .fig2{left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 2 * var(--pad,20px)));max-width:none;text-align:center}
+.fig2 p{margin:0;font-size:var(--fs-fig2,17px);line-height:1.5;color:var(--ink2)}
+.fig2 .plate-no{font-size:20px;color:var(--red)}
+.legend{display:none}
+.band{background:var(--paper2);padding:clamp(48px,7vw,96px) var(--gut);border-top:1px solid var(--rule)}
+.band .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:end}
+.band h2{margin:0;font:500 var(--fs-ctitle,clamp(36px,4vw,48px))/1.05 "Cormorant Garamond",serif}
+.band p{margin:0;color:var(--ink2);max-width:52ch}
+.band .plate-no{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--ink);background:none;text-decoration:none;cursor:pointer;font-size:17px;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),transform 120ms var(--ease)}
+.btn:hover{background:var(--hover)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--red);border-color:var(--red);color:var(--paper)}.btn.primary:hover{background:var(--red7)}
+.sheet{position:fixed;inset:var(--navh,51px) 0 0 0;z-index:15;background:var(--paper);overflow-y:auto;transform:translateY(100%);transition:transform 450ms var(--ease),visibility 0s 450ms;visibility:hidden}
+.sheet.open{transform:none;visibility:visible;transition:transform 450ms var(--ease)}
+.sheet .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px var(--gut);background:var(--red);color:var(--paper2);border-bottom:3px solid #651823}
+.sheet .bar .btn{min-height:40px;padding:0 16px;font-size:16px;border-color:var(--paper2);color:var(--paper2)}.sheet .bar .btn:hover{background:var(--red7);color:var(--paper)}
+.leaf{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--gut) 96px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.leaf .side{display:flex;flex-direction:column;gap:16px}
+.leaf .la{color:var(--ink2);font-size:14px}
+.leaf .fn{margin:0;color:var(--ink2);border-top:var(--ln-intro,1px) solid var(--ink);padding-top:16px;font-size:var(--fs-pbody,17px)}
+#sheetTitle:focus{outline:none}
+.leaf h3{margin:0 0 8px;font:500 var(--fs-h3,26px)/1.2 "Cormorant Garamond",serif}
+.rows{list-style:none;margin:0;padding:0;border-top:var(--ln-head,1px) solid var(--ink)}
+.rows li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:var(--row-pad,20px) 0;border-bottom:var(--ln-rows,1px) dotted var(--rule)}
+.rows.solo li{grid-template-columns:minmax(0,1fr)}
+.rows .yr{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.leaf>div>.rows:last-child li:last-child{border-bottom-width:var(--ln-last,0px)}
+.rn{margin:6px 0 0;padding-left:18px;color:var(--ink2);font-size:var(--fs-rowd,17px);line-height:var(--lh-rowd,1.6)}.rn li{display:list-item;padding:2px 0;border:0}
+.rows li>div>span{font-size:var(--fs-rowd,17px);line-height:var(--lh-rowd,1.6)}.rows .yr{font-size:var(--fs-yr,17px)}
+.rows strong{display:block;font:500 var(--fs-rowt,20px)/1.25 "Cormorant Garamond",serif}
+.rows li.ph strong,.rows li.ph span{color:var(--ink2)}
+.ph-tag{justify-self:start;align-self:start;padding:0 8px;border:1px dashed var(--ink2);font-size:14px;line-height:24px;color:var(--ink2)}
+p.ph{margin:0;padding:8px 12px;border:1px dashed var(--ink2);color:var(--ink2);font-size:17px}
+.rows span{color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);margin:12px 0 0}
+.next{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;border-top:1px solid var(--ink);text-decoration:none}
+.next b{font:500 var(--fs-pn,20px)/1.1 "Cormorant Garamond",serif}
+.next b{transition:color 160ms var(--ease)}.next:hover b{color:var(--red)}
+@media (max-width:760px){
+ .mark{font-size:var(--fs-mark,17px);white-space:nowrap}.nav{padding:var(--nav-pad,2px) var(--gut)}.nav nav{flex-wrap:nowrap;gap:0}.nav nav a{padding:0 8px;font-size:var(--fs-navlink,15px)}
+ .leaf{grid-template-columns:minmax(0,1fr)}
+}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}[data-lenis-prevent]{overscroll-behavior:contain}
+.lab .in{display:flex;flex-direction:column;align-items:flex-start}.lab.r .in{align-items:flex-end}.lab.c .in{align-items:center}
+@media (max-width:599px){.legend{display:flex}.stage .fig2,.stage.vs .fig2{top:calc(var(--nav,60px) + 16px);bottom:auto;left:20px;right:20px;width:auto;transform:none;text-align:left}.intro p.lede{font-size:var(--fs-lede,16px)}}
+.nogl .legend{display:flex}
+.legend{position:absolute;left:0;right:0;bottom:0;gap:8px;overflow-x:auto;padding:12px 16px 16px;opacity:0;pointer-events:none}
+.legend button{flex:none;min-height:40px;padding:0 16px;border:1px solid rgba(123,30,43,.28);border-radius:var(--chip-r,999px);background:rgba(237,226,209,.92);font:500 var(--fs-chip,17px)/1 "Cormorant Garamond",serif;letter-spacing:.01em;color:var(--red);transition:background-color 200ms var(--ease),color 200ms var(--ease),border-color 200ms var(--ease)}
+.wip{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding:24px 0 16px}
+.wip p{margin:0;max-width:40ch;font-size:17px;line-height:1.5;color:var(--ink2)}
+.back{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-12px 0 -8px;color:var(--red);text-decoration:none;font-size:17px}
+.back:hover{text-decoration:underline;text-underline-offset:4px}
+.pager{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:var(--ln-pager,1px) solid var(--ink)}
+.pager .la{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-pnl,14px);color:var(--red)}.pager .la span{font-size:17px}
+.pager .next{grid-column:auto;border-top:0;padding-top:24px;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px}.pager .next:not(.prev){align-items:flex-end;text-align:right}
+.leaf[style*="display:block"] .back{display:flex;margin:-12px 0 24px}
+.legend button:hover{background:var(--hover)}
+.intro h1{font-size:var(--fs-name,41px)}
+html:not(.phone) .intro .plate-no{font-size:clamp(18px,1.4vw,22px)}
+html:not(.phone) .intro h1{font-size:var(--fs-name,clamp(48px,4.6vw,76px))}
+html:not(.phone) .intro .loc{font-size:var(--fs-meta,clamp(15px,1.15vw,18px))}html:not(.phone) .intro .skip{font-size:clamp(14px,1.05vw,16px)}
+html:not(.phone) .intro .loc svg{width:16px;height:16px}
+html:not(.phone) .intro p.lede{font-size:var(--fs-lede,clamp(18px,1.45vw,22px));max-width:34ch}
+html:not(.phone) .caption{font-size:var(--fs-cap,11px)}
+#tune{position:fixed;right:16px;bottom:16px;z-index:40;width:300px;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;background:var(--paper);border:1px solid var(--ink);font:15px/1.4 "EB Garamond",serif;display:none}
+#tune.on{display:block}
+#write{position:fixed;right:16px;bottom:16px;z-index:40;width:320px;max-height:calc(100vh - 80px);overflow-y:auto;padding:12px 16px;background:var(--paper);border:1px solid var(--ink);border-radius:8px;box-shadow:0 8px 24px rgba(31,28,27,.18);font:15px/1.45 "EB Garamond",serif}
+#write[hidden]{display:none}#write.min .body{display:none}
+#write .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#write h4{margin:0;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--red)}
+#write p{margin:8px 0 0;color:var(--ink2)}#writeCount{color:var(--ink)!important;font-style:italic}
+#write .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#write button{min-height:40px;padding:0 12px;border:1px solid var(--ink);border-radius:6px;background:none;font:inherit;cursor:pointer}#write button:hover{background:var(--hover)}
+#writeDone{background:var(--red)!important;border-color:var(--red)!important;color:var(--paper)}
+#writeOut{width:100%;height:96px;margin-top:8px;font:12px/1.4 ui-monospace,monospace}
+html.writing [data-k]{outline:1px dashed rgba(123,30,43,.5);outline-offset:3px;cursor:text}
+html.writing [data-k]:hover{background:rgba(220,197,184,.35)}
+html.writing [data-k]:focus{outline:1.5px solid var(--red);background:rgba(220,197,184,.35)}
+html.writing .fig2,html.writing .hint,html.writing .caption{pointer-events:auto}
+@media (max-width:599px){#write{left:0;right:0;bottom:0;width:auto;max-height:45vh;border-radius:12px 12px 0 0;border-width:1px 0 0}}
+#tune.min{max-height:none;overflow:hidden}#tune.min .body{display:none}
+#tune .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#tune h4{margin:0;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--red)}
+#tune .mode{margin:0 0 8px;font-size:14px;color:var(--ink2)}
+#tune h5{margin:12px 0 4px;font:500 17px/1.2 "Cormorant Garamond",serif;border-top:1px solid var(--rule);padding-top:8px}
+#tune label{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-bottom:6px}
+#tune input{grid-column:1/-1;width:100%;accent-color:var(--red)}
+#tune output{font-variant-numeric:tabular-nums;color:var(--ink2)}
+#tune .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#tune button{min-height:40px;padding:0 12px;border:1px solid var(--ink);background:none;font:inherit;cursor:pointer}
+#tune button:hover{background:var(--hover)}
+#tune textarea{width:100%;height:72px;margin-top:8px;font:13px/1.4 ui-monospace,monospace;display:none}
+@media (max-width:599px){#tune{left:0;right:0;bottom:0;width:auto;max-height:50vh;border-width:1px 0 0}}
+/* phone: print on top, intro below it, caption at the foot, all on one screen */
+.stage.vs .intro{bottom:var(--intro-b,96px)}.stage.vs .intro p.lede{max-width:none}
+.stage.vs .caption{display:block;left:var(--pad,20px);right:var(--pad,20px);bottom:16px;width:auto}
+.fig2 .ph,html.phone .fig2 .dk{display:none}html.phone .fig2 .ph{display:inline}
+.hint{position:absolute;left:0;right:0;padding:0 24px;line-height:1.4;margin:0;text-align:center;font-style:italic;font-size:var(--fs-hint,14px);color:var(--ink2);opacity:0;pointer-events:none}
+html:not(.phone) .hint{display:none}
+.viewall{align-self:flex-start;display:inline-flex;align-items:center;min-height:32px;margin-top:4px;padding:0 14px;border:1px solid rgba(123,30,43,.35);border-radius:999px;color:var(--red);text-decoration:none;font:500 16px/1 "Cormorant Garamond",serif;transition:background-color 160ms var(--ease)}.viewall:hover{background:var(--hover)}
+html.phone .viewall{display:none}
+.hint a{color:var(--red);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(123,30,43,.4)}
+.stage.live .fig2 a,.stage.live .hint a{pointer-events:auto}
+.pal{padding-top:16px;border-top:1px solid var(--ink)}
+.pal{text-align:center}.pal-stage{width:132px;margin:0 auto;text-align:left}
+.chip{margin:0;background:#fbf7f0;border:1px solid rgba(31,28,27,.14);box-shadow:0 1px 2px rgba(31,28,27,.08),0 6px 16px rgba(31,28,27,.08)}
+.chip[hidden]{display:none}
+.chip>div{aspect-ratio:1/0.85;border-bottom:1px solid rgba(31,28,27,.1)}
+.chip figcaption{display:flex;flex-direction:column;gap:1px;padding:8px 10px 10px;font-family:Helvetica,Arial,sans-serif}
+.chip b{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink)}.chip span{font-size:11px;color:var(--ink);font-variant-numeric:tabular-nums}.chip .pct{color:var(--red)}.chip em{font-style:normal;font-size:10.5px;line-height:1.35;color:var(--ink2);margin-top:2px}
+.pal-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.pal-nav button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(123,30,43,.35);border-radius:50%;background:none;color:var(--red);font-size:20px;line-height:1;cursor:pointer;padding:0 0 2px}.pal-nav button:hover{background:var(--hover)}
+.pal-count{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center}
+.pal-note{margin:0 auto 16px;font-size:13px;font-style:italic;color:var(--ink2);max-width:52ch}
+.cv{align-self:flex-start;color:var(--red);text-decoration:none;font-size:var(--fs-pbody,17px)}.cv:hover{text-decoration:underline;text-underline-offset:4px}
+.legend button.on{background:var(--red);border-color:var(--red);color:var(--paper2)}
+.credit{margin:0;font-style:italic;font-size:var(--fs-cap,12px);line-height:1.45;color:var(--ink2)}
+@media (max-width:400px){.nav nav a{padding:0 6px;font-size:var(--fs-navlink,14px)}.mark{font-size:var(--fs-mark,16px)}}@media (max-width:360px){.nav nav a{padding:0 4px;font-size:13px}.mark{font-size:15px}.nav{padding-left:14px;padding-right:14px}}
+.nav nav a{white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+.intro>*{animation:rise 480ms var(--ease) both}.intro>:nth-child(2){animation-delay:50ms}.intro>:nth-child(3){animation-delay:100ms}.intro>:nth-child(4){animation-delay:150ms}
+#plateImg{animation:fade 480ms var(--ease) both}
+@media (prefers-reduced-motion:reduce){.intro>*,#plateImg{animation:none}.sheet,.sheet.open{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+ <a class="mark" href="#top" id="top-link">Lavanya Krishna</a>
+ <nav aria-label="Main"><a href="#explore" id="work-link">Projects</a><a href="#contact">Contact</a><a href="#build">BTS</a></nav>
+</header>
+
+<section id="journey" aria-label="Scroll journey into the brain">
+ <div class="stage" id="stage">
+  <div id="view"><div id="plate">
+   <img id="plateImg" src="plate.jpg" width="1459" height="2576" alt="Engraving from 1765: a woman seated at her writing desk in a library, glancing up from her work">
+   <svg viewBox="0 0 1459 2576" aria-hidden="false">
+    <a id="aboutHit" href="#about" aria-label="About me"><rect x="620" y="1290" width="600" height="640" fill="transparent"/></a>
+   </svg>
+  </div></div>
+  <canvas id="frame" aria-hidden="true"></canvas>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="labels"></div>
+
+  <div class="intro" id="intro">
+   <p class="plate-no" data-k="x:intro-label">About me</p>
+   <h1 data-k="x:intro-name">Lavanya Krishna</h1>
+   <div class="meta">
+    <p class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span data-k="x:intro-title">Senior Product Manager</span></p>
+    <p class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="x:intro-place">California, USA</span></p>
+   </div>
+   <p class="lede" data-k="x:intro-text">Biomedical engineer by training, product manager by profession, artist by passion. The thread through all three is creative problem solving, sharpened in each field and always aimed at making life better, for me and for the people around me.</p>
+   <p class="skip" data-k="x:intro-skip">Scroll to view my projects or <a href="#product" id="skip-link">click here to skip to my work</a></p>
+  </div>
+  <div class="fig2" id="fig2" data-fig><p class="plate-no" data-k="x:brain-label">What I do</p><p><span class="dk" data-k="x:brain-text-laptop">Nothing I learn is ever wasted. An engineer&rsquo;s rigor, a product manager&rsquo;s judgment, an artist&rsquo;s eye and a maker&rsquo;s patience find their way into every project I take on. Drag the brain to turn it, and select a region to see the work.</span><span class="ph" data-k="x:brain-text-phone">Nothing I learn is ever wasted. An engineer&rsquo;s rigor, a product manager&rsquo;s judgment, an artist&rsquo;s eye and a maker&rsquo;s patience find their way into every project I take on.</span></p><a class="viewall" href="#projects">View all</a></div>
+  <p class="caption" id="cap" data-k="x:caption">A woman at her desk in a library. Engraving by I. Taylor, 1765. Wellcome Collection, public domain.</p>
+  <p class="hint" id="hint"><span data-k="x:brain-hint">Scroll to view each project area. Select an area to expand on details</span>, or <a href="#projects">view all</a></p>
+  <div class="legend" id="legend" aria-label="Brain regions"></div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="in">
+  <div style="display:flex;flex-direction:column;gap:16px"><p class="plate-no" data-k="x:contact-label">Contact</p><h2 data-k="x:contact-title">Let&rsquo;s Connect!</h2><p style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="mailto:krishna23lavanya@gmail.com">krishna23lavanya@gmail.com</a><a href="https://www.linkedin.com/in/lavanyakrishna23">linkedin.com/in/lavanyakrishna23</a></p></div>
+  <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="mailto:krishna23lavanya@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/lavanyakrishna23">LinkedIn</a></div><p class="credit" data-k="x:contact-credit">Brain model: Conte69 cortical surface, via the BrainSpace project.</p></div>
+  <!-- On hold with the frame: Frame: Louis XIV-style frame, British, 1720–30, The Metropolitan Museum of Art (public domain). -->
+ </div>
+</section>
+
+<div id="write" data-lenis-prevent role="region" aria-label="Writing mode" hidden><div class="head"><h4>Writing mode</h4><button type="button" id="writeMin">Hide</button></div><div class="body"><p>Click any outlined text and type. This includes the pages behind each brain region. Changes are saved on this device only, so visitors won&rsquo;t see them until you send them to Claude.</p><p id="writeCount"></p><div class="row"><button type="button" id="writeCopy">Copy changes</button><button type="button" id="writeUndo">Undo all</button><button type="button" id="writeDone">Done</button></div><textarea id="writeOut" readonly hidden aria-label="Changes to send"></textarea></div></div>
+<div id="tune" data-lenis-prevent role="region" aria-label="Spacing panel"><div class="head"><h4>Spacing panel</h4><button type="button" id="tuneMin" aria-expanded="true">Hide</button></div><div class="body"><p class="mode" id="tuneMode"></p><div id="tuneRows"></div><div class="row"><button type="button" id="tuneCopy">Copy settings</button><button type="button" id="tuneReset">Reset this layout</button><button type="button" id="tuneClose">Close</button></div><textarea id="tuneOut" readonly aria-label="Settings to send"></textarea></div></div>
+<div class="sheet" id="sheet" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+ <div id="sheetBody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+{
+const R=[
+ {id:'frontal',me:'As Senior Product Manager at PowerSchool, I own the strategy and roadmap for Professional Learning, Premium Library and Perform Enterprise, the products K-12 districts use to manage educators&rsquo; professional development, serving more than 14M students across 40+ U.S. states and Canadian provinces.',br:'planning and decisions',hash:'product',en:'Frontal lobe',act:'Product Management',a:[0.466, 0.107, 0.481],n:[0.171, 0.448, 0.878],
+  sections:[{h:'Experience',rows:[['2026 – now','Senior Product Manager','PowerSchool, California<br><a href="https://www.powerschool.com/products/talent-management/educator-support/" target="_blank" rel="noopener" style="color:var(--red)">Link to PowerSchool&rsquo;s Educator Support suite of products</a>'],['2022 – 26','Product Manager','PowerSchool, Bangalore, India'],['2020 – 23','Program Director, INCOSE Three Rivers Chapter','Grew chapter engagement 20% in six months through speaker events and working groups with Pittsburgh-area industry leaders'],['2019 – 22','Systems Engineer','Smith & Nephew, Pittsburgh. Usability testing with surgeons under IEC 62366, and test protocols for 60+ features of Class II medical devices to ISO 13485, IEC 62304 and FDA requirements']]},
+  {h:'Selected work',rows:[['2026','External PD credit workflow','Led discovery through go-to-market for a redesigned credit workflow with up to 10 pre-approvers and 10 credit approvers, closing a gap for clients representing 5.3% of ARR and retiring a costly, high-risk legacy system'],['2026','Compliance and recertification training','Replaced spreadsheet tracking with rule-based enrollment, due dates, reminders and completion reports, saving each admin an estimated 20 minutes a day'],['In progress','Accessibility remediation','Leading WCAG 2.1 AA remediation across Professional Learning and Perform Enterprise to meet ADA Title II requirements by April 2027, protecting 5%+ of product-line revenue'],['2022 – 26','Course search and registration','Redesigned search, filters and registration with UX and sales, guided by funnel analysis: conversion rose from 9% to 20% and catalog search time fell 42%'],['2022 – 26','Bulk course release','Launched bulk release in Premium Library, cutting release time by 15+ hours so new content reaches catalogs faster'],['2022 – 26','Client health and quality','Saved $1M in attrition costs with client-health strategies and cut the defect backlog 86% by streamlining triage with support and engineering'],['2023','Revenue growth','Grew revenue 142% by prioritizing the roadmap around key clients&rsquo; top pain points; team and company awards in 2023 and 2024, client satisfaction up 15%']]},
+  {h:'Skills',solo:1,rows:[['','Product strategy and vision','Product lifecycle management, market and competitor research, ROI and price analysis'],['','Customer and user focus','Voice of the customer, discovery interviews, journey mapping, usability testing, funnel analysis'],['','Prioritization and planning','Backlog and release management, trade-off and SWOT analysis, RICE and MoSCoW'],['','Execution and outcomes','Go-to-market, data-driven decisions, product analytics, OKRs, impact analysis'],['','Business impact','Customer retention and satisfaction (NPS), revenue growth, operational efficiency, process improvements']]}]},
+ {id:'crafts',me:'Things I make by hand',br:'movement and the hands',hash:'crafts',en:'Motor cortex',act:'Crafts',a:[0.063, 0.553, 0.328],n:[0.568, 0.724, 0.391]},
+ {id:'parietal',me:'Things I&rsquo;ve built with AI, from quick experiments to finished tools',br:'systems and spatial thinking',hash:'ai',en:'Parietal lobe',act:'AI projects',a:[-0.237, 0.333, 0.467],n:[-0.298, 0.771, 0.563],
+  sections:[{h:'Selected work',rows:[['2026','This portfolio','Designed and built with Claude. The image by I. Taylor zooms into a hand-hatched 3D brain, and each region opens a different side of my work. Built with Three.js, GSAP and Lenis, with separate experiences for phone and desktop'],['2026','Yummeroo','An AI-powered family recipe app, built with Claude and Muse. An agent workflow turns saved Instagram recipe reels into a searchable app: a scheduled Claude agent syncs every 6 hours and standardizes 190+ ingredients and their regional names. A safety check blocks bad data, every run produces a report, and user data stays on-device with no accounts'],['Ongoing','AI workflows for product management','Agents and workflows in Microsoft Copilot, Perplexity and Atlassian Rovo for market research, competitor analysis, documentation, release notes, acceptance testing and impact analysis, saving about 3 hours a week. I also prototype proposed features with AI to make conversations with engineers, stakeholders and customers concrete.']]}]},
+ {id:'temporal',me:'Music I&rsquo;ve made',br:'sound and memory',hash:'music',plate:'VI',en:'Temporal lobe',la:'Lobus temporalis',act:'Music',fn:'Hearing, language and memory: recognising a voice, a melody, a phrase heard once before.',a:[-0.201, -0.212, 0.652],n:[0.303, 0.625, 0.719]},
+ {id:'art',me:'Paintings, drawings and visual and digital work',br:'vision',hash:'art',en:'Occipital lobe',act:'Art',a:[-0.749, -0.07, 0.453],n:[-0.706, 0.16, 0.69]},
+ {id:'hippo',me:'Where I studied and what I learned',br:'learning and memory',hash:'education',en:'Hippocampus',act:'Education',inside:true,a:[-0.047,-0.341,0.329],n:[0,0,1],
+  sections:[{h:'Degrees',rows:[['2019','Master of Science, Biomedical Engineering','Carnegie Mellon University, School of Engineering, Pittsburgh, PA'],['2017','Bachelor of Engineering, Biomedical Engineering','SSN College of Engineering, Anna University, Chennai, India']]}]}
+];
+const $=s=>document.querySelector(s);
+/* ---------- writing mode (#write): edit text in place, saved on this device, copied out to send ---------- */
+let edits={},writeOn=false;
+try{edits=JSON.parse(localStorage.getItem('edits1')||'{}')||{};writeOn=false;localStorage.removeItem('writeOn');}catch(e){}
+function setR(k,v){const p=k.split(':'),r=R.find(x=>x.id===p[1]);if(!r)return;
+ if(p[2]==='act'||p[2]==='me'){r[p[2]]=v;return;}
+ if(p[2]==='s'&&r.sections&&r.sections[+p[3]]){const sec=r.sections[+p[3]];if(p[4]==='h')sec.h=v;else if(sec.rows[+p[5]])sec.rows[+p[5]][+p[6]]=v;}}
+if(writeOn)for(const k in edits)if(k.startsWith('r:'))setR(k,edits[k]);
+const view=document.getElementById('view'),stage=$('#stage'),plate=$('#plate'),gl=$('#gl'),intro=$('#intro'),cap=$('#cap'),fig2=$('#fig2'),labelsEl=$('#labels'),leaders=$('#leaders'),legend=$('#legend'),journey=$('#journey');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const CRAN={x:945,y:1372,w:128},IW=1459,IH=2576;let L0=0;
+let W=0,H=0,S0=1,off0={x:0,y:0},desired=400,p=0,active=false;
+
+R.forEach((r,i)=>{
+ const b=document.createElement('button');b.className='lab';b.type='button';b.dataset.i=i;
+ b.innerHTML='<span class="in"><b>'+r.act+'</b><em>'+r.en+'</em></span>';
+ b.addEventListener('click',()=>go(i));
+ b.addEventListener('mouseenter',()=>setHover(i));b.addEventListener('mouseleave',()=>setHover(-1));
+ b.addEventListener('focus',()=>setHover(i));b.addEventListener('blur',()=>setHover(-1));
+ labelsEl.appendChild(b);
+});
+const labs=[...labelsEl.children];
+const ABOUT_CLICK=false; // clicking the woman opens "Who I am"; set true to turn it back on
+if(!ABOUT_CLICK){const a=document.getElementById('aboutHit');a.removeAttribute('href');a.setAttribute('aria-hidden','true');a.style.pointerEvents='none';}
+// phone order for the chips and the scroll tour
+const ORDER=['frontal','parietal','hippo','temporal','art','crafts'].map(id=>R.findIndex(r=>r.id===id));
+const chips=[];ORDER.forEach(i=>{const l=document.createElement('button');l.type='button';l.textContent=R[i].act;l.addEventListener('click',()=>go(i));legend.appendChild(l);chips[i]=l;});
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+
+const SHOW_FRAME=false; // gilded Met frame kept on hold: set true to bring it back
+let PHONE=false,T0=0,navH=68,bandB=0,FI={l:0,t:0,r:0,b:0};const frameEl=document.getElementById('frame');
+let FT=48;const FR={w:1028,h:911,il:177,it:175,ir:847,ib:727,cxT:465,cxB:561,cyL:573,cyR:597,sw:32};
+const frImg=new Image();if(SHOW_FRAME){frImg.onload=()=>drawFrame();frImg.src='frame.webp';}
+function drawFrame(){
+ if(!SHOW_FRAME){drawEdge(frameEl,W-FI.l-FI.r,H-FI.t-FI.b);return;}
+ drawFrameTo(frameEl,W-FI.l-FI.r,H-FI.t-FI.b,FT);
+}
+function drawEdge(cv,Wt,Ht){
+ if(Wt<40||Ht<40)return;const dpr=Math.min(devicePixelRatio||1,2);
+ cv.width=Math.round(Wt*dpr);cv.height=Math.round(Ht*dpr);
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,Wt,Ht);
+ c.strokeStyle='rgba(31,28,27,.35)';c.lineWidth=1;c.strokeRect(0.5,0.5,Wt-1,Ht-1);
+}
+function drawFrameTo(cv,Wt,Ht,T){
+ if(!frImg.complete||!frImg.naturalWidth||!cv)return;
+ if(Wt<40||Ht<40)return;
+ const s=T/FR.il,dpr=Math.min(devicePixelRatio||1,2);
+ cv.width=Math.round(Wt*dpr);cv.height=Math.round(Ht*dpr);
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,Wt,Ht);c.imageSmoothingQuality='high';
+ const {w,h,cxT,cxB,cyL,cyR,sw}=FR;
+ const d=(sx,sy,sW,sH,dx,dy,dW,dH,clip)=>{if(sW<=0||sH<=0||dW<=0||dH<=0)return;c.save();if(clip){c.beginPath();c.rect(...clip);c.clip();}c.drawImage(frImg,sx,sy,sW,sH,dx,dy,dW,dH);c.restore();};
+ const midX=Wt/2,midY=Ht/2;
+ // corners at true scale, clipped to their own quarter if the frame is smaller than the photo
+ d(0,0,cxT,cyL,0,0,cxT*s,cyL*s,[0,0,Math.max(midX,cxT*s),Math.max(midY,cyL*s)]);
+ d(cxT,0,w-cxT,cyR,Wt-(w-cxT)*s,0,(w-cxT)*s,cyR*s,[Math.min(midX,Wt-(w-cxT)*s),0,Wt,Math.max(midY,cyR*s)]);
+ d(0,cyL,cxB,h-cyL,0,Ht-(h-cyL)*s,cxB*s,(h-cyL)*s,[0,Math.min(midY,Ht-(h-cyL)*s),Math.max(midX,cxB*s),Ht]);
+ d(cxB,cyR,w-cxB,h-cyR,Wt-(w-cxB)*s,Ht-(h-cyR)*s,(w-cxB)*s,(h-cyR)*s,[Math.min(midX,Wt-(w-cxB)*s),Math.min(midY,Ht-(h-cyR)*s),Wt,Ht]);
+ // lengthen the plain mouldings between the corners by tiling a plain section of the same side
+ const tile=(x0,x1,y0,y1,horiz,sx,sy,sW,sH)=>{const L=horiz?x1-x0:y1-y0,step=(horiz?sW:sH)*s;if(L<=0)return;for(let p=0;p<L;p+=step-0.5){const n=Math.min(step,L-p);const f=n/step;if(horiz)d(sx,sy,sW*f,sH,x0+p,y0,n,sH*s);else d(sx,sy,sW,sH*f,x0,y0+p,sW*s,n);}};
+ tile(cxT*s,Wt-(w-cxT)*s,0,0,true,cxT-sw,0,sw,Math.min(cyL,cyR));
+ tile(cxB*s,Wt-(w-cxB)*s,Ht-(h-Math.max(cyL,cyR))*s,0,true,cxB-sw,Math.max(cyL,cyR),sw,h-Math.max(cyL,cyR));
+ tile(0,0,cyL*s,Ht-(h-cyL)*s,false,0,cyL-sw,Math.min(cxT,cxB),sw);
+ tile(Wt-(w-Math.max(cxT,cxB))*s,0,cyR*s,Ht-(h-cyR)*s,false,Math.max(cxT,cxB),cyR-sw,w-Math.max(cxT,cxB),sw);
+}
+function layout(){
+ W=stage.clientWidth;H=stage.clientHeight;
+ if(typeof applyVars==='function')applyVars();
+ navH=document.querySelector('.nav').offsetHeight;document.documentElement.style.setProperty('--navh',navH+'px');
+ const pad=W<600?20:Math.round(clamp(W*0.05,24,80));
+ const vs=W<600||H>W*1.1;PHONE=vs;document.documentElement.classList.toggle('phone',vs);
+ stage.classList.toggle('vs',vs);
+ stage.style.setProperty('--pad',pad+'px');stage.style.setProperty('--nav',navH+'px');
+ FT=SHOW_FRAME?((typeof tget==='function'&&tget('--frame-t'))||(W<600?30:clamp(W*0.04,46,72))):0;
+ const fsc=((typeof tget==='function'&&tget('--frame-scale'))||100)/100;
+ // available wall area for the framed print
+ let box;
+ if(!vs){
+  L0=Math.round(clamp(W*0.43,400,780));T0=0;
+  stage.style.setProperty('--iw',Math.round(L0-pad-clamp(W*0.04,32,72))+'px');
+  box={x:L0,y:navH+Math.round(pad*0.5),w:W-L0-pad,h:H-navH-pad};
+ }else{
+  L0=0;stage.style.setProperty('--iw','auto');
+  const capH=cap.offsetHeight,ib=16+capH+14;stage.style.setProperty('--intro-b',ib+'px');
+  T0=ib+intro.offsetHeight+16;
+  box={x:pad,y:navH+16,w:W-2*pad,h:Math.max(160,H-navH-16-T0)};
+ }
+ // frame takes the print's own proportions, so the whole engraving shows
+ let CB={x:20,y:720,w:IW-64,h:IH-756};const lip=FT*1.6;
+ box={x:box.x+box.w*(1-fsc)/2,y:box.y+box.h*(1-fsc)/2,w:box.w*fsc,h:box.h*fsc};
+ {
+  // the print fills its space, cropped to that space's shape, keeping her in view the full width, cropped to the shape of the space left above the intro, keeping her in view
+  const bA=(box.w-lip)/(box.h-lip);let cw=CB.w,ch=cw/bA;
+  if(ch>CB.h){ch=CB.h;cw=ch*bA;}
+  const cx=clamp(CRAN.x-cw*0.55,CB.x,CB.x+CB.w-cw),cy=clamp(CRAN.y-ch*0.3,CB.y,CB.y+CB.h-ch);
+  CB={x:cx,y:cy,w:cw,h:ch};
+ }
+ const A=CB.w/CB.h;
+ let fh2=box.h,fw2=(fh2-lip)*A+lip;
+ if(fw2>box.w){fw2=box.w;fh2=(fw2-lip)/A+lip;}
+ const fx=box.x+(box.w-fw2)/2,fy=box.y+(box.h-fh2)/2;
+ FI={l:fx,t:fy,r:W-fx-fw2,b:H-fy-fh2};
+ S0=Math.max((fw2-lip)/CB.w,(fh2-lip)/CB.h);
+ off0={x:fx+FT*0.8+((fw2-lip)-CB.w*S0)/2-CB.x*S0,y:fy+FT*0.8+((fh2-lip)-CB.h*S0)/2-CB.y*S0};
+ if(!vs&&!(typeof tget==='function'&&tget('--sp-top')!=null))stage.style.setProperty('--sp-top',Math.max(16,Math.round(fy+(fh2-intro.offsetHeight)/2-navH-24))+'px');
+ else stage.style.removeProperty('--sp-top');
+ // brain band: below the nav and top label, above the explainer text
+ const fh=fig2.offsetHeight;
+ let top,bot,maxW;
+ if(W<600){top=navH+16+fh+24;bot=H-80;maxW=W*0.9;}
+ else{const col=W>=1200?240:W>=900?190:132;top=navH+12+52+24;bot=H-fh-48;maxW=W-2*(col+(W>=900?64:36));}
+ bandB=bot;
+ {const hn=document.getElementById('hint'),half=Math.max(200,Math.min(maxW,(bot-top)/0.82,880))*0.41;hn.style.top=(vs?Math.max(navH+12+fh,Math.round((top+bot)/2-half-hn.offsetHeight-14)):Math.round((top+bot)/2+half+12))+'px';}
+ desired=Math.max(200,Math.min(maxW,(bot-top)/0.82,880));
+ brainY=Math.round((top+bot)/2);
+ drawFrame();
+ if(renderer){renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}
+ update();
+}
+const ZOOM=4.2,TOUR0=3.5,TOURL=5.2;let tour=-1;
+function progress(){
+ const r=journey.getBoundingClientRect();
+ return clamp(-r.top/(ZOOM*H));
+}
+function tourStep(){
+ const r=journey.getBoundingClientRect(),t=(-r.top/H-TOUR0)/TOURL;
+ return (!PHONE||t<0)?-1:ORDER[Math.min(ORDER.length-1,Math.floor(t*ORDER.length))];
+}
+function update(){
+ p=progress();
+ const a=sm(0.06,0.5,p),b=sm(0.38,0.58,p),c=sm(0.56,0.7,p);
+ const S1=desired*0.46/CRAN.w;
+ const S=S0*Math.pow(S1/S0,a);
+ const hx=lerp(off0.x+CRAN.x*S0,W/2,a),hy=lerp(off0.y+CRAN.y*S0,brainY,a);
+ plate.style.transform='translate('+(hx-CRAN.x*S)+'px,'+(hy-CRAN.y*S)+'px) scale('+S+')';
+ plate.style.opacity=1-c;
+ const ob=sm(0.22,0.3,p);{const k=1-sm(0,0.6,a);for(const [v,x] of [['--L',FI.l],['--T',FI.t],['--R',FI.r],['--B',FI.b]])stage.style.setProperty(v,((x+FT*0.8)*k).toFixed(1)+'px');frameEl.style.opacity=(k*k*k).toFixed(3);frameEl.style.left=(FI.l*k).toFixed(1)+'px';frameEl.style.top=(FI.t*k).toFixed(1)+'px';frameEl.style.width=(W-(FI.l+FI.r)*k).toFixed(1)+'px';frameEl.style.height=(H-(FI.t+FI.b)*k).toFixed(1)+'px';}
+ intro.style.opacity=1-sm(0.02,0.14,p);intro.style.visibility=p>0.15?'hidden':'visible';
+ cap.style.opacity=1-sm(0.02,0.1,p);
+ fig2.style.opacity=sm(0.66,0.76,p);document.getElementById('hint').style.opacity=sm(0.68,0.78,p);
+ gl.style.opacity=ob;
+ // the brain is born small inside her head, grows with the zoom, then swells to full size as the print fades
+ const fit=CRAN.w*S/desired,g=sm(0.22,0.7,p);
+ brainScale=Math.min(1,lerp(fit*0.2,1,g*g));
+ const fx2=lerp(-12,0,g)*S,fy2=lerp(8,0,g)*S; // centre of her forehead in the engraving // forehead, easing to the centre as it grows
+ brainX=hx+fx2;brainYc=hy+fy2;
+ const was=active;active=p>0.64&&journey.getBoundingClientRect().bottom>H*0.5;stage.classList.toggle('live',active);
+ const ts=tourStep();if(ts!==tour){tour=ts;dragYaw=0;turned=false;if(group)recolor();}
+ gl.style.pointerEvents=active?'auto':'none';gl.style.touchAction=PHONE?'pan-y':'none';
+ const lo=sm(0.64,0.74,p);labOpacity=lo;
+ legend.style.opacity=lo;legend.style.pointerEvents=active?'auto':'none';
+ if(was&&!active){setHover(-1);turned=false;}
+}
+
+/* ---------- 3D specimen ---------- */
+let renderer,camera,scene,group,meshes=[],hover=-1,sel=-1,brainScale=0.55,brainY=0,brainX=0,brainYc=0,labOpacity=0,turned=false;
+const VS=`attribute float aS;attribute float aH;varying vec3 vN;varying vec3 vO;varying float vS;varying float vH;
+void main(){vN=normalize(normalMatrix*normal);vO=position;vS=aS;vH=aH;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+const FS=`varying vec3 vN;varying vec3 vO;varying float vS;varying float vH;uniform float uF;
+float hatch(vec3 dir,float w,float off){float c=dot(vO,normalize(dir))*uF+off;float d=abs(fract(c)-0.5);float aa=fwidth(c)*0.8;return smoothstep(d-aa,d+aa,w)*smoothstep(0.0,0.035,w);}
+void main(){vec3 N=normalize(vN);vec3 L=normalize(vec3(-0.35,0.75,0.55));
+float diff=max(dot(N,L),0.0);float t=(0.22+0.78*diff)*(0.38+0.62*vS);
+float rim=1.0-abs(N.z);t-=smoothstep(0.6,0.98,rim)*0.3;
+float i1=hatch(vec3(0.25,1.0,0.15),clamp((0.8-t)*0.38,0.0,0.36),0.0);
+float i2=hatch(vec3(1.0,-0.35,0.4),clamp((0.58-t)*0.55,0.0,0.36),0.37);
+float i3=hatch(vec3(0.3,0.45,-1.0),clamp((0.34-t)*0.7,0.0,0.32),0.61);
+float ink=max(max(i1,i2),i3);
+vec3 paper=mix(vec3(0.929,0.886,0.820),vec3(0.863,0.773,0.722),vH*0.85);
+vec3 inkc=mix(vec3(0.122,0.110,0.106),vec3(0.482,0.118,0.169),vH);
+gl_FragColor=vec4(mix(paper,inkc,ink*0.94),1.0);}`;
+const hullMat=()=>new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'void main(){vec3 p=position+normal*0.0085;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',fragmentShader:'void main(){gl_FragColor=vec4(0.122,0.110,0.106,1.0);}'});
+function mesh(pos,idx,shade,reg){
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ g.setAttribute('aS',new THREE.BufferAttribute(shade,1));
+ g.setAttribute('aH',new THREE.BufferAttribute(new Float32Array(shade.length),1));
+ g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{uF:{value:62}},extensions:{derivatives:true}}));
+ m.userData={shade,reg};group.add(m);meshes.push(m);
+ group.add(new THREE.Mesh(g,hullMat()));
+ return m;
+}
+function recolor(){
+ for(const m of meshes){
+  const {reg}=m.userData,a=m.geometry.attributes.aH.array;
+  for(let i=0;i<reg.length;i++){const r=reg[i];a[i]=r>=0&&(r===focusI()||r===sel)?1:0;}
+  m.geometry.attributes.aH.needsUpdate=true;
+ }
+}
+function focusI(){return hover>=0?hover:tour;}
+let shown=-1;
+function setHover(i){if(i===hover)return;hover=i;showFocus();}
+function showFocus(){const i=focusI();if(i===shown)return;shown=i;labs.forEach((l,j)=>l.classList.toggle('on',j===i));chips.forEach((l,j)=>l.classList.toggle('on',j===i));
+ if(i>=0&&W<600){const c=chips[i];legend.scrollTo({left:c.offsetLeft-(legend.clientWidth-c.offsetWidth)/2,behavior:reduce?'auto':'smooth'});}
+ if(group)recolor();}
+function facing(){let best=-1,bz=-2;R.forEach((r,i)=>{if(r.inside)return;const z=new THREE.Vector3(...r.n).applyQuaternion(group.quaternion).z;if(z>bz){bz=z;best=i;}});return best;}
+
+let yaw=-0.45,pitch=0.24,tYaw=-0.45,tPitch=0.24,drag=null,dragYaw=0,mx=0.5,my=0.5;
+async function initGL(){
+ if(!window.THREE){stage.classList.add('nogl');fig2.querySelector('p:last-child').textContent='The 3D specimen could not load. Use the region names to explore.';return;}
+ renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,0.1,50);camera.position.set(0,0,6);
+ scene.add(new THREE.HemisphereLight(0xfff3e2,0x4a3f33,0.45));
+ const key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(2,5,4);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xffe8d0,0.45);rim.position.set(-4,1,-3);scene.add(rim);
+ group=new THREE.Group();scene.add(group);
+ const inner=new THREE.Group();group.add(inner);
+ const tmp=group;group=inner;
+ const js=await fetch('brain.json').then(x=>{if(!x.ok)throw new Error('brain '+x.status);return x.json()});const bin=atob(js.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const buf=u8.buffer;
+ const dv=new DataView(buf);let o=0;const K=1/(250*85);
+ for(let h=0;h<2;h++){
+  const n=dv.getUint32(o,true),f=dv.getUint32(o+4,true);o+=8;
+  const Q=new Int16Array(buf.slice(o,o+n*6));o+=n*6;
+  const sh=new Uint8Array(buf,o,n);o+=n;const rg=new Uint8Array(buf,o,n);o+=n;if(o%2)o++;
+  const I=new Uint16Array(buf.slice(o,o+f*6));o+=f*6;if(o%4)o+=4-o%4;
+  const pos=new Float32Array(n*3),shade=new Float32Array(n),reg=new Int8Array(n);
+  for(let i=0;i<n;i++){pos[3*i]=Q[3*i+1]*K;pos[3*i+1]=Q[3*i+2]*K;pos[3*i+2]=Q[3*i]*K;{const q=sh[i]/255;shade[i]=q*q*(3-2*q);}reg[i]=rg[i]===255?-1:rg[i];}
+  mesh(pos,I,shade,reg);
+ }
+ group=tmp;
+ // anchor each label at the centre of its own region on the visible hemisphere
+ R.forEach((r,i)=>{if(r.inside)return;let best=null;
+  for(const m of meshes){const P=m.geometry.attributes.position.array,rg=m.userData.reg;let sx=0,sy=0,sz=0,c=0;
+   for(let k=0;k<rg.length;k++)if(rg[k]===i){sx+=P[3*k];sy+=P[3*k+1];sz+=P[3*k+2];c++;}
+   if(c&&(!best||sz/c>best[2]))best=[sx/c,sy/c,sz/c];}
+  if(best)r.a=best;});
+ recolor();layout();requestAnimationFrame(loop);
+}
+const ray=window.THREE?new THREE.Raycaster():null,ndc=window.THREE?new THREE.Vector2():null;
+function pick(e){
+ const r=gl.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ ray.setFromCamera(ndc,camera);const hit=ray.intersectObjects(meshes,false)[0];
+ if(!hit)return -1;return hit.object.userData.reg[hit.face.a];
+}
+gl.addEventListener('pointerdown',e=>{drag={x:e.clientX,yy:e.clientY,y0:dragYaw,moved:false};if(!PHONE)gl.setPointerCapture(e.pointerId)});
+gl.addEventListener('pointercancel',()=>{drag=null});
+gl.addEventListener('pointermove',e=>{
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-(drag.yy??e.clientY);if(Math.abs(dx)>4||Math.abs(dy)>4){drag.moved=true;}if(!PHONE){turned=true;dragYaw=drag.y0+dx*0.008;}}
+ if(!active||!group||W<600)return;const i=pick(e);setHover(i);
+ gl.style.cursor=drag?'grabbing':(i>=0?'pointer':'grab');
+});
+gl.addEventListener('pointerup',e=>{const moved=drag&&drag.moved;drag=null;if(!moved&&active){const i=pick(e);if(i>=0)go(i);}});
+gl.addEventListener('pointerleave',()=>{if(W>=600)setHover(-1)});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+
+function loop(t){
+ let base=-0.45;
+ if(tour>=0&&!R[tour].inside){const n=R[tour].n;base=clamp(-Math.atan2(n[0],n[2]),-0.9,1);}
+ tYaw=base+dragYaw;tPitch=0.24;
+ yaw+=(tYaw-yaw)*0.07;pitch+=(tPitch-pitch)*0.07;
+ const unit=2*6*Math.tan(15*Math.PI/180)/H;
+ const sc=desired*0.5*unit*brainScale;
+ group.scale.setScalar(sc);
+ group.position.set((brainX-W/2)*unit,-(brainYc-H/2)*unit,0);
+ group.rotation.set(pitch,yaw,0);
+ renderer.render(scene,camera);
+ showFocus();
+ drawLabels();
+ requestAnimationFrame(loop);
+}
+const SLOT={parietal:[-1,-0.5],hippo:[-1,0.75],frontal:[0,0],crafts:[1,-0.8],art:[1,0.1],temporal:[1,1]};
+function drawLabels(){
+ if(labOpacity<=0.01||W<600){labs.forEach(l=>{l.style.opacity=0;l.style.pointerEvents='none'});leaders.innerHTML='';
+  const fi=focusI();
+  if(W<600&&labOpacity>0.01&&fi>=0){group.updateMatrixWorld();const r=R[fi],v=new THREE.Vector3(...r.a);group.children[0].localToWorld(v);const q=v.project(camera);const x=(q.x+1)/2*W,y=(1-q.y)/2*H,rx=Math.max(18,desired*brainScale*0.09),o=labOpacity.toFixed(2);
+   const txt=r.inside?r.en+', deep inside':r.en,tx=clamp(x,90,W-90),ty=r.inside?y+rx*0.58+18:y+22;
+   let g=r.inside?'<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+(rx*0.58).toFixed(1)+'" fill="rgba(123,30,43,.28)" stroke="#7b1e2b" stroke-width="1.4" stroke-dasharray="4 3" opacity="'+o+'"/>':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="#5f1d26" stroke="#ede2d1" stroke-width="1.5" opacity="'+o+'"/>';
+   g+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="15" fill="#7b1e2b" stroke="#ede2d1" stroke-width="4" paint-order="stroke" stroke-linejoin="round" opacity="'+o+'">'+txt+'</text>';
+   leaders.innerHTML=g;}
+  return;}
+ group.updateMatrixWorld();
+ const inner=group.children[0];
+ const cx=W/2,cy=brainY,half=desired*0.5*brainScale,gap=Math.min(120,desired*0.24);
+ let svg='';
+ R.forEach((r,i)=>{
+  const v=new THREE.Vector3(...r.a);inner.localToWorld(v);const s2=v.project(camera);
+  const ax=(s2.x+1)/2*W,ay=(1-s2.y)/2*H;
+  const n=new THREE.Vector3(...r.n).applyQuaternion(group.quaternion);
+  const hidden=r.inside||n.z<-0.1;
+  const [side,row]=SLOT[r.id];const left=side<0;
+  const el=labs[i],w=el.offsetWidth,h=el.offsetHeight;
+  const top=side===0;
+  const off=W>=900?64:36;const lx=top?cx-w/2:left?Math.max(16,cx-half-off-w):Math.min(W-16-w,cx+half+off);
+  const ly=top?Math.max(navH+12,cy-desired*brainScale*0.42-h-24):clamp(cy+row*gap-h/2,navH+12,bandB-h);
+  el.classList.toggle('r',left);el.classList.toggle('c',top);
+  el.style.transform='translate('+lx.toFixed(0)+'px,'+ly.toFixed(0)+'px)';
+  const on=i===focusI()||i===sel,dim=focusI()>=0&&!on;
+  el.style.opacity=(labOpacity*(dim?0.4:1)).toFixed(2);el.style.pointerEvents=active?'auto':'none';
+  const ex=top?lx+w/2:left?lx+w+4:lx-4,ey=top?ly+h+4:ly+h/2;
+  const ink=on?'#5f1d26':'#7b1e2b',lo=(labOpacity*(on?1:dim?0.25:hidden?0.55:0.85)).toFixed(2),sw=on?'1.4':'.8';
+  svg+='<line x1="'+ax.toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+ink+'" stroke-width="'+sw+'"'+(on?'':' stroke-dasharray="4 4"')+' opacity="'+lo+'"/>';
+  svg+=r.inside?'<ellipse cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" rx="14" ry="8" fill="'+(on?'rgba(123,30,43,.14)':'none')+'" stroke="'+ink+'" stroke-width="'+sw+'" stroke-dasharray="3 3" opacity="'+lo+'"/>':'<circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="'+(on?3.5:2.6)+'" fill="'+ink+'" opacity="'+lo+'"/>';
+ });
+ leaders.innerHTML=svg;
+}
+
+/* ---------- pages ---------- */
+const sheet=$('#sheet'),body=$('#sheetBody');
+function go(i){const r=R[i];if(!r.hash){sel=i;recolor();setTimeout(()=>{sel=-1;recolor()},900);return;}location.hash=r.hash;}
+const K=(k,v)=>'<span data-k="'+k+'">'+v+'</span>';
+function rowsHTML(rows,solo){return '<ul class="rows'+(solo?' solo':'')+'">'+rows.map(x=>{const kk=f=>Array.isArray(x[4])?x[4][f]:x[4]?x[4]+':'+f:null,w=(f)=>kk(f)?K(kk(f),x[f]):x[f];return '<li'+(x[3]?' class="ph"':'')+'>'+(solo?'':(x[3]?'<span class="ph-tag">Placeholder</span>':'<span class="yr">'+w(0)+'</span>'))+'<div><strong>'+w(1)+'</strong><span>'+w(2)+'</span></div></li>'}).join('')+'</ul>';}
+const BACK='<a class="back" href="#explore"><span aria-hidden="true">&larr;</span> Back to projects</a>';
+const WIP='<div class="wip"><svg width="88" height="96" viewBox="0 0 88 96" role="img" aria-label="Work in progress: a traffic cone" fill="none" stroke="#1f1c1b" stroke-width="1.4" stroke-linejoin="round"><path d="M8 84h72l4 8H4z" fill="#d8be98"/><path d="M38 6h12l24 78H14z" fill="#7b1e2b"/><path d="M32.3 26.5h23.4l4.3 14H28z" fill="#ede2d1"/><path d="M25.2 49.5h37.6l4.3 14H20.9z" fill="#ede2d1"/><path d="M41 10l-18 70M45 10l-12 70" stroke="#ede2d1" stroke-width=".8" opacity=".55"/><path d="M38 6h12"/></svg><p data-k="x:wip-text">This page is being updated with a view of all my projects. Stay tuned</p></div>';
+function regionPage(i){
+ const r=R[i];
+ const secs=r.sections||[{h:'Selected work',rows:[['','First project','One line on what you made and why it matters',1],['','Second project','Medium, year and a short note',1],['','Third project','A link, a clip or a photo will sit here',1]]}];
+ const hasPh=secs.some(x=>x.rows.some(y=>y[3]));
+ const o=ORDER.indexOf(i),n=ORDER[(o+1)%ORDER.length],pv=ORDER[(o+ORDER.length-1)%ORDER.length];
+ return '<article class="leaf">'+BACK+'<div class="side"><h2 id="sheetTitle" tabindex="-1" style="margin:0;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif">'+K('r:'+r.id+':act',r.act)+'</h2>'+(r.id==='frontal'?'<p class="fn">'+K('r:'+r.id+':me',r.me)+'</p><a class="cv" href="resume.pdf" target="_blank" rel="noopener">View r&eacute;sum&eacute;</a>':'')+'</div>'+
+ (!r.sections?WIP:'<div>'+secs.map((x,k)=>'<h3'+(k?' style="margin-top:48px"':'')+'>'+K('r:'+r.id+':s:'+k+':h',x.h)+'</h3>'+rowsHTML(x.rows.map((y,j)=>[y[0],y[1],y[2],y[3],'r:'+r.id+':s:'+k+':r:'+j]),x.solo)).join('')+(hasPh?'<p class="note">Rows marked placeholder are waiting for real projects</p>':'')+'</div>')+
+ '<nav class="pager" aria-label="More areas"><a class="next prev" href="#'+R[pv].hash+'"><span class="la"><span aria-hidden="true">&larr;</span>Previous</span><b>'+R[pv].act+'</b></a><a class="next" href="#'+R[n].hash+'"><span class="la">Next<span aria-hidden="true">&rarr;</span></span><b>'+R[n].act+'</b></a></nav></article>';
+}
+function projectsPage(){
+ const areas=ORDER.map(i=>R[i]).filter(r=>!r.inside);
+ return '<article class="leaf" style="display:block">'+BACK+'<h2 id="sheetTitle" tabindex="-1" style="margin:0 0 48px;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif">'+K('x:work-title','At a Glance')+'</h2>'+
+ areas.map((r,k)=>{const rows=r.sections?r.sections.flatMap((x,k)=>x.h==='Selected work'?x.rows.map((y,j)=>[y[0],y[1],'',y[3],['r:'+r.id+':s:'+k+':r:'+j+':0','r:'+r.id+':s:'+k+':r:'+j+':1',null]]):[]):[];
+  return '<section style="margin-top:'+(k?48:0)+'px"><h3 style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><span>'+r.act+'</span><a href="#'+r.hash+'" style="font:17px/1 EB Garamond,serif;color:var(--red)">View details</a></h3>'+(r.sections?rowsHTML(rows):'<p class="fn" data-k="x:work-wip">Work in progress. This area is being updated with a view of all my projects. Stay tuned</p>')+'</section>';}).join('')+
+ '</article>';
+}
+const RN=[
+ ['1.3','6 December 2026',['Previous and Next links on every area page, in one shared order, and work-in-progress pages for Crafts, Music and Art','Inner pages restyled from a Claude Design board: dotted dividers and burgundy navigation','A shortcut to my work on the opening screen, an At a Glance overview, a r&eacute;sum&eacute; download and this page']],
+ ['1.2','5 December 2026',['A phone layout with its own scroll tour of each region, while laptops turn the brain by dragging','The brain now grows from a tiny sketch on her forehead as you scroll','A wider laptop layout, and the museum frame retired for a plain printed edge']],
+ ['1.1','4 December 2026',['A 1765 engraving by I. Taylor that zooms into a hand-hatched 3D brain, where each region opens a different side of my work','Burgundy, black and beige palette, with every page filled in from my r&eacute;sum&eacute;','New design skills added to Claude: Unslop, Hallmark, Astryx, Hairline and Website Builder. Unslop&rsquo;s design pass tightened the spacing, type and colour','A spacing panel to tune the layout on phone and laptop separately']],
+ ['1.0','22 November 2026',['The first concept: an image of a woman and a brain, and the idea that every part of it leads to a different side of my work']]];
+const PAL=[['#EDE2D1','Paper','77%','The page, matched to the print&rsquo;s paper'],['#1F1C1B','Ink','14%','Text, headings and the engraved lines'],['#7B1E2B','Burgundy','7%','Menu bar, links and highlights'],['#D8BE98','Beige','2%','Menu text and the Contact section']];
+let palI=0;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pal-step]');if(!b)return;const box=b.closest('[data-pal]'),cs=[...box.querySelectorAll('.chip')];
+ palI=(palI+(+b.dataset.palStep)+cs.length)%cs.length;cs.forEach((c,k)=>c.hidden=k!==palI);box.querySelector('.pal-count').textContent=(palI+1)+' of '+cs.length;});
+function releasePage(){palI=0;
+ const sw=(c,n,u)=>'<li style="display:flex;align-items:center;gap:16px;padding:12px 0;border:0;grid-template-columns:none"><span style="flex:none;width:48px;height:48px;border-radius:50%;background:'+c+';border:1px solid rgba(31,28,27,.2)"></span><div><strong>'+n+'</strong><span>'+c+'. '+u+'</span></div></li>';
+ const chip=(c,n,pct,u,k)=>'<figure class="chip"'+(k?' hidden':'')+'><div style="background:'+c+'"></div><figcaption><b>'+n+'</b><span>'+c+'</span><span class="pct">'+pct+' of the screen</span><em>'+u+'</em></figcaption></figure>';
+ const h2=(t,first)=>'<h3 style="margin:'+(first?'0':'56px')+' 0 8px">'+t+'</h3>';
+ return '<article class="leaf" style="display:block">'+BACK+'<h2 id="sheetTitle" tabindex="-1" style="margin:0 0 16px;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif">BTS</h2><p class="fn" style="border:0;padding:0;margin:0 0 48px;max-width:60ch">Behind the scenes. This site is built and shipped the way I build products: in small, deliberate releases. Here is what it&rsquo;s made of, and how it has changed.</p>'+
+ h2('Colour palette',1)+'<div class="pal" data-pal><p class="pal-note">Ordered by how much of the screen each colour covers.</p><div class="pal-stage">'+PAL.map((p,k)=>chip(p[0],p[1],p[2],p[3],k)).join('')+'</div><div class="pal-nav"><button type="button" data-pal-step="-1" aria-label="Previous colour">&lsaquo;</button><span class="pal-count" aria-live="polite">1 of '+PAL.length+'</span><button type="button" data-pal-step="1" aria-label="Next colour">&rsaquo;</button></div></div>'+
+ h2('Type and UI library')+'<ul class="rows solo">'+
+ '<li><div><strong>Cormorant Garamond and EB Garamond</strong><span>Two old-style serifs, for headings and for reading, chosen to sit beside an 18th-century print</span></div></li>'+
+ '<li><div><strong>Three.js</strong><span>Draws the 3D brain, shaded with engraving-style hatching</span></div></li>'+
+ '<li><div><strong>GSAP and Lenis</strong><span>Smooth scrolling and the zoom from the print into the brain</span></div></li>'+
+ '<li><div><strong>Sources</strong><span>Engraving by I. Taylor, 1765, Wellcome Collection (public domain). Brain model: Conte69 cortical surface, via the BrainSpace project</span></div></li></ul>'+
+ h2('Release notes')+'<ul class="rows">'+RN.map(([v,d,items])=>'<li><span class="yr">v'+v+'</span><div><strong>'+d+'</strong><ul class="rn">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></li>').join('')+'</ul></article>';
+}
+function aboutPage(){
+ return '<article class="leaf"><div class="side"><h2 id="sheetTitle" tabindex="-1" style="margin:0;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif" data-k="x:about-name">Lavanya Krishna</h2><p class="fn" data-k="x:about-text">Biomedical engineer by training, product manager by profession, artist by passion. The thread through all three is creative problem solving, sharpened in each field and always aimed at making life better, for me and for the people around me.</p></div>'+
+ '<div><h3 data-k="x:about-what">What I do</h3>'+rowsHTML(ORDER.map(i=>R[i]).filter(r=>!r.inside).map(r=>['',r.act,r.me,0,[null,'r:'+r.id+':act','r:'+r.id+':me']]),true)+'<h3 style="margin-top:48px" data-k="x:about-before">Before product</h3><p class="fn" style="border:0;padding:0" data-k="x:about-before-text">I studied biomedical engineering at SSN College of Engineering in Chennai and at Carnegie Mellon University. I then spent three years as a systems engineer at Smith &amp; Nephew in Pittsburgh, running usability tests with surgeons and writing test protocols for Class II medical devices.</p></div></article>';
+}
+let lastFocus=null;
+const TUNE=[
+ ['Menu bar'],
+ ['--nav-pad','Bar padding (top and bottom)',0,20,'px'],['--fs-mark','Name in the bar',13,28,'px'],['--fs-navlink','Menu links',12,22,'px'],
+ ['Intro'],
+ ['--sp-top','Space above "About me"',0,240,'px'],['--sp-label','"About me" to name',0,48,'px'],['--fs-name','Name size',24,88,'px'],['--sp-name','Name to title line',0,64,'px'],
+ ['--fs-meta','Title and location size',11,20,'px'],['--sp-lines','Between title and location',0,24,'px'],['--sp-meta','Location to paragraph',0,64,'px'],
+ ['--fs-lede','Paragraph size',13,24,'px'],['--lh-lede','Paragraph line spacing',1.2,2,''],
+ ['Caption'],['--fs-cap','Caption size (bottom)',10,20,'px'],
+ ['Brain screen'],['--fs-fig2','"What I do" text',13,24,'px'],['--fs-hint','Label above the brain (phone)',10,20,'px'],['--fs-chip','Chip text (phone)',12,22,'px'],['--chip-r','Chip corner roundness',0,24,'px'],
+ ['Inner pages'],['--fs-ptitle','Page title',28,96,'px'],['--fs-pbody','Paragraph under the title',13,24,'px'],['--fs-h3','Section headings',16,40,'px'],['--fs-rowt','Project names',14,32,'px'],['--fs-rowd','Project descriptions',12,22,'px'],['--lh-rowd','Description line spacing',1.2,2,''],['--fs-yr','Dates',11,20,'px'],['--row-pad','Space between projects',4,48,'px'],
+ ['Lines (0 hides a line)'],['--ln-intro','Line above the paragraph under the title',0,4,'px'],['--ln-head','Line above each list',0,4,'px'],['--ln-rows','Lines between projects',0,4,'px'],['--ln-last','Line under the last project',0,4,'px'],['--ln-pager','Line above Previous and Next',0,4,'px'],
+ ['Previous and Next'],['--fs-pn','Page names',14,40,'px'],['--fs-pnl','"Previous" and "Next" labels',10,20,'px'],
+ ['Contact'],['--fs-ctitle','"Let&rsquo;s Connect!" size',24,72,'px'],
+ ['Print'],...(SHOW_FRAME?[['--frame-t','Frame thickness',20,100,'px']]:[]),['--frame-scale','Print size',50,100,'%']];
+const tune=$('#tune'),tuneRows=$('#tuneRows'),tuneOut=$('#tuneOut');let tuneVals={desk:{},phone:{}};
+try{const v=JSON.parse(localStorage.getItem('tune9')||'null');if(v&&v.desk)tuneVals=v;}catch(e){}
+const tmode=()=>(W<600||H>W*1.1)?'phone':'desk';
+const TBASE={desk:{'--fs-cap':'10px','--fs-mark':'20px','--lh-lede':'1.45','--fs-fig2':'17px','--fs-pbody':'16px','--fs-rowd':'15px'},phone:{'--sp-label':'6px','--fs-name':'32px','--sp-name':'12px','--sp-lines':'2px','--sp-meta':'12px','--fs-meta':'14px','--fs-lede':'15px','--lh-lede':'1.45','--fs-cap':'10px','--fs-mark':'17px'}};
+const teff=()=>Object.assign({},TBASE[tmode()],tuneVals[tmode()]);
+const tget=(v)=>{const x=teff()[v];return x==null?null:parseFloat(x);};
+function applyVars(){const m=teff(),root=document.documentElement;for(const t of TUNE){if(t.length<2||t[0].startsWith('--frame'))continue;const v=t[0];if(m[v]!=null)root.style.setProperty(v,m[v]);else root.style.removeProperty(v);}}
+function applyTune(){try{localStorage.setItem('tune9',JSON.stringify(tuneVals))}catch(e){}layout();}
+function buildTune(){
+ tuneRows.innerHTML='';const md=tmode();
+ $('#tuneMode').textContent='Editing the '+(md==='phone'?'phone':'laptop')+' layout. Changes here only affect '+(md==='phone'?'phones and upright tablets':'laptops and wider screens')+'. Open any page while the panel is open to see your changes there.';
+ const cs=q=>getComputedStyle(document.querySelector(q));
+ const DEF={'--nav-pad':parseFloat(cs('.nav').paddingTop),'--fs-mark':parseFloat(cs('.mark').fontSize),'--fs-navlink':parseFloat(cs('.nav nav a').fontSize),
+  '--sp-top':Math.round(intro.offsetTop-navH),'--sp-label':parseFloat(cs('.intro>.plate-no').marginBottom),'--fs-name':parseFloat(cs('.intro h1').fontSize),'--sp-name':parseFloat(cs('.intro>h1').marginBottom),
+  '--fs-meta':parseFloat(cs('.intro .loc').fontSize),'--sp-lines':parseFloat(cs('.intro .meta').rowGap)||4,'--sp-meta':parseFloat(cs('.intro>.meta').marginBottom),
+  '--fs-lede':parseFloat(cs('.intro .lede').fontSize),'--lh-lede':+(parseFloat(cs('.intro .lede').lineHeight)/parseFloat(cs('.intro .lede').fontSize)).toFixed(2),
+  '--fs-cap':parseFloat(cs('#cap').fontSize),'--frame-t':Math.round(FT),'--frame-scale':100,
+  '--fs-fig2':17,'--fs-hint':14,'--fs-chip':17,'--chip-r':24,'--fs-ptitle':W<600?44:Math.round(clamp(W*0.06,44,72)),'--fs-pbody':17,'--fs-h3':26,'--fs-rowt':20,'--fs-rowd':17,'--lh-rowd':1.6,'--fs-yr':17,'--row-pad':20,'--ln-intro':1,'--ln-head':1,'--ln-rows':1,'--ln-last':0,'--ln-pager':1,'--fs-pn':20,'--fs-pnl':14,'--fs-ctitle':W<600?36:Math.round(clamp(W*0.04,36,48))};
+ for(const t of TUNE){
+  if(t.length<2){const h=document.createElement('h5');h.textContent=t[0];tuneRows.appendChild(h);continue;}
+  const [v,label,min,max,u]=t;if(md==='phone'&&v==='--sp-top')continue;const cur=teff()[v]!=null?parseFloat(teff()[v]):Math.round(DEF[v]*100)/100;
+  const id='t'+v.replace(/[^a-z]/g,'');const l=document.createElement('label');l.htmlFor=id;
+  l.innerHTML='<span>'+label+'</span><output>'+cur+u+'</output><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+(u?1:0.05)+'" value="'+cur+'">';
+  const inp=l.querySelector('input'),out=l.querySelector('output');
+  inp.addEventListener('input',()=>{tuneVals[tmode()][v]=inp.value+u;out.textContent=inp.value+u;applyTune();});
+  tuneRows.appendChild(l);
+ }
+}
+$('#tuneCopy').addEventListener('click',()=>{const t=JSON.stringify(tuneVals);tuneOut.style.display='block';tuneOut.value=t;tuneOut.select();try{navigator.clipboard.writeText(t).then(()=>{$('#tuneCopy').textContent='Copied';setTimeout(()=>$('#tuneCopy').textContent='Copy settings',1500)}).catch(()=>{})}catch(e){}});
+$('#tuneReset').addEventListener('click',()=>{tuneVals[tmode()]={};applyTune();buildTune();});
+$('#tuneClose').addEventListener('click',()=>{tune.classList.remove('on');location.hash='top-of-page';});
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent;};
+function refreshNames(){labs.forEach((l,i)=>l.querySelector('b').innerHTML=R[i].act);chips.forEach((c,i)=>c.textContent=plain(R[i].act));}
+function markEditable(){if(!writeOn)return;document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(k.startsWith('x:')&&edits[k]!=null&&el!==document.activeElement&&el.innerHTML!==edits[k])el.innerHTML=edits[k];el.contentEditable='true';el.spellcheck=true;});}
+function writeCount(){const n=Object.keys(edits).length;$('#writeCount').textContent=n?n+(n===1?' change':' changes')+' saved on this device':'No changes yet';}
+function startWrite(){writeOn=true;markEditable.on=true;document.documentElement.classList.add('writing');$('#write').hidden=false;refreshNames();markEditable();writeCount();}
+document.addEventListener('input',e=>{if(!writeOn)return;const el=e.target.closest&&e.target.closest('[data-k]');if(!el)return;const k=el.dataset.k,v=el.innerHTML;edits[k]=v;if(k.startsWith('r:')){setR(k,v);if(/:act$/.test(k))refreshNames();}
+ document.querySelectorAll('[data-k="'+k+'"]').forEach(o=>{if(o!==el)o.innerHTML=v;});
+ try{localStorage.setItem('edits1',JSON.stringify(edits))}catch(err){}writeCount();});
+document.addEventListener('click',e=>{if(writeOn&&e.target.closest&&e.target.closest('[data-k]')&&e.target.closest('a,button'))e.preventDefault();},true);
+$('#writeCopy').addEventListener('click',()=>{const t=JSON.stringify(edits,null,1),o=$('#writeOut');o.hidden=false;o.value=t;o.select();try{navigator.clipboard.writeText(t).then(()=>{$('#writeCopy').textContent='Copied';setTimeout(()=>$('#writeCopy').textContent='Copy changes',1500)}).catch(()=>{})}catch(err){}});
+$('#writeUndo').addEventListener('click',()=>{if(!confirmUndo.armed){confirmUndo.armed=true;$('#writeUndo').textContent='Click again to undo all';setTimeout(()=>{confirmUndo.armed=false;$('#writeUndo').textContent='Undo all'},3000);return;}edits={};try{localStorage.removeItem('edits1')}catch(err){}location.reload();});
+const confirmUndo={armed:false};
+$('#writeDone').addEventListener('click',()=>{writeOn=false;try{localStorage.removeItem('writeOn')}catch(err){}history.replaceState(null,'',location.pathname+location.search);location.reload();});
+$('#writeMin').addEventListener('click',()=>{const m=$('#write').classList.toggle('min');$('#writeMin').textContent=m?'Show':'Hide';});
+$('#tuneMin').addEventListener('click',()=>{const m=tune.classList.toggle('min');$('#tuneMin').textContent=m?'Show':'Hide';$('#tuneMin').setAttribute('aria-expanded',String(!m));});
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='write'||h==='edit'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);return;}
+ if(h==='write'){history.replaceState(null,'',location.pathname+location.search);startWrite();return;}
+ if(h==='edit'){tune.classList.add('on');buildTune();if(lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0);return;}const i=R.findIndex(r=>r.hash&&r.hash===h);
+ if(i>=0||h==='build'||h==='release'||h==='projects'){
+  body.innerHTML=i>=0?regionPage(i):h==='projects'?projectsPage():releasePage();markEditable();sel=i;if(group)recolor();
+  if(!sheet.classList.contains('open')){lastFocus=document.activeElement;sheet.classList.add('open');document.body.style.overflow='hidden';if(lenis)lenis.stop();}
+  sheet.scrollTop=0;const st=$('#sheetTitle');if(st)st.focus({preventScroll:true});
+ }else if(sheet.classList.contains('open')){
+  sheet.classList.remove('open');document.body.style.overflow='';if(lenis)lenis.start();sel=-1;if(group)recolor();
+  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+ }
+ if(h==='explore')toExplore();
+ if(h==='top')setTimeout(()=>{if(lenis)lenis.scrollTo(0,{duration:2});else scrollTo({top:0,behavior:'smooth'});},30);
+ if(h==='contact')setTimeout(()=>{const c=$('#contact');if(lenis)lenis.scrollTo(c,{duration:1.6});else c.scrollIntoView({behavior:'smooth'});},30);
+}
+function toExplore(){const Hs=stage.clientHeight||innerHeight,top=Math.round(journey.offsetTop+Hs*ZOOM*0.84);
+ const settle=()=>{if(Math.abs(scrollY-top)>Hs*0.05){if(lenis)lenis.scrollTo(top,{immediate:true,force:true});else scrollTo(0,top);}update();};
+ if(lenis){lenis.start();lenis.scrollTo(top,{duration:1.8,lock:true,force:true,onComplete:settle});setTimeout(settle,2300);}
+ else{scrollTo({top,behavior:reduce?'auto':'smooth'});setTimeout(settle,1200);}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))location.hash='explore'});
+for(const id of ['#work-link'])$(id).addEventListener('click',e=>{if(location.hash==='#explore'){e.preventDefault();toExplore();}});
+$('#top-link').addEventListener('click',e=>{e.preventDefault();if(sheet.classList.contains('open')){location.hash='top';return;}if(lenis)lenis.scrollTo(0,{duration:2});else scrollTo({top:0,behavior:'smooth'});});
+addEventListener('hashchange',route);
+let lenis=null;
+if(window.Lenis&&!reduce){
+ lenis=new Lenis({lerp:0.08,wheelMultiplier:0.9});
+ if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+ else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}
+}
+addEventListener('scroll',update,{passive:true});
+if(hasG){
+ ScrollTrigger.create({trigger:journey,start:'top top',end:'bottom bottom',onUpdate:update});
+}
+addEventListener('resize',layout);
+layout();
+if(document.fonts)document.fonts.ready.then(layout);
+initGL().catch(err=>{console.error(err);stage.classList.add('nogl');fig2.querySelector('p:last-child').textContent='The 3D specimen could not load. Use the region names to explore.';});
+route();
+}
+</script>
+</body>
+</html>
