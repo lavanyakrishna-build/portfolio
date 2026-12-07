@@ -108,7 +108,8 @@ p.ph{margin:0;padding:8px 12px;border:1px dashed var(--ink2);color:var(--ink2);f
 }
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}[data-lenis-prevent]{overscroll-behavior:contain}
 .lab .in{display:flex;flex-direction:column;align-items:flex-start}.lab.r .in{align-items:flex-end}.lab.c .in{align-items:center}
-@media (max-width:599px){.legend{display:flex}.stage .fig2,.stage.vs .fig2{top:calc(var(--nav,60px) + 16px);bottom:auto;left:20px;right:20px;width:auto;transform:none;text-align:left}.intro p.lede{font-size:var(--fs-lede,16px)}}
+html.phone .legend,html.short .legend{display:flex}html.phone .stage .fig2,html.phone .stage.vs .fig2{top:calc(var(--nav,60px) + 16px);bottom:auto;left:20px;right:20px;width:auto;max-width:560px;transform:none;text-align:left}
+@media (max-width:599px){.intro p.lede{font-size:var(--fs-lede,16px)}}
 .nogl .legend{display:flex}
 .legend{position:absolute;left:0;right:0;bottom:0;gap:8px;overflow-x:auto;padding:12px 16px 16px;opacity:0;pointer-events:none}
 .legend button{flex:none;min-height:40px;padding:0 16px;border:1px solid rgba(123,30,43,.28);border-radius:var(--chip-r,999px);background:rgba(237,226,209,.92);font:500 var(--fs-chip,17px)/1 "Cormorant Garamond",serif;letter-spacing:.01em;color:var(--red);transition:background-color 200ms var(--ease),color 200ms var(--ease),border-color 200ms var(--ease)}
@@ -128,35 +129,7 @@ html:not(.phone) .intro .loc{font-size:var(--fs-meta,clamp(15px,1.15vw,18px))}ht
 html:not(.phone) .intro .loc svg{width:16px;height:16px}
 html:not(.phone) .intro p.lede{font-size:var(--fs-lede,clamp(18px,1.45vw,22px));max-width:34ch}
 html:not(.phone) .caption{font-size:var(--fs-cap,11px)}
-#tune{position:fixed;right:16px;bottom:16px;z-index:40;width:300px;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;background:var(--paper);border:1px solid var(--ink);font:15px/1.4 "EB Garamond",serif;display:none}
-#tune.on{display:block}
-#write{position:fixed;right:16px;bottom:16px;z-index:40;width:320px;max-height:calc(100vh - 80px);overflow-y:auto;padding:12px 16px;background:var(--paper);border:1px solid var(--ink);border-radius:8px;box-shadow:0 8px 24px rgba(31,28,27,.18);font:15px/1.45 "EB Garamond",serif}
-#write[hidden]{display:none}#write.min .body{display:none}
-#write .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-#write h4{margin:0;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--red)}
-#write p{margin:8px 0 0;color:var(--ink2)}#writeCount{color:var(--ink)!important;font-style:italic}
-#write .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#write button{min-height:40px;padding:0 12px;border:1px solid var(--ink);border-radius:6px;background:none;font:inherit;cursor:pointer}#write button:hover{background:var(--hover)}
-#writeDone{background:var(--red)!important;border-color:var(--red)!important;color:var(--paper)}
-#writeOut{width:100%;height:96px;margin-top:8px;font:12px/1.4 ui-monospace,monospace}
-html.writing [data-k]{outline:1px dashed rgba(123,30,43,.5);outline-offset:3px;cursor:text}
-html.writing [data-k]:hover{background:rgba(220,197,184,.35)}
-html.writing [data-k]:focus{outline:1.5px solid var(--red);background:rgba(220,197,184,.35)}
-html.writing .fig2,html.writing .hint,html.writing .caption{pointer-events:auto}
-@media (max-width:599px){#write{left:0;right:0;bottom:0;width:auto;max-height:45vh;border-radius:12px 12px 0 0;border-width:1px 0 0}}
-#tune.min{max-height:none;overflow:hidden}#tune.min .body{display:none}
-#tune .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-#tune h4{margin:0;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--red)}
-#tune .mode{margin:0 0 8px;font-size:14px;color:var(--ink2)}
-#tune h5{margin:12px 0 4px;font:500 17px/1.2 "Cormorant Garamond",serif;border-top:1px solid var(--rule);padding-top:8px}
-#tune label{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-bottom:6px}
-#tune input{grid-column:1/-1;width:100%;accent-color:var(--red)}
-#tune output{font-variant-numeric:tabular-nums;color:var(--ink2)}
-#tune .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#tune button{min-height:40px;padding:0 12px;border:1px solid var(--ink);background:none;font:inherit;cursor:pointer}
-#tune button:hover{background:var(--hover)}
-#tune textarea{width:100%;height:72px;margin-top:8px;font:13px/1.4 ui-monospace,monospace;display:none}
-@media (max-width:599px){#tune{left:0;right:0;bottom:0;width:auto;max-height:50vh;border-width:1px 0 0}}
+
 /* phone: print on top, intro below it, caption at the foot, all on one screen */
 .stage.vs .intro{bottom:var(--intro-b,96px)}.stage.vs .intro p.lede{max-width:none}
 .stage.vs .caption{display:block;left:var(--pad,20px);right:var(--pad,20px);bottom:16px;width:auto}
@@ -168,17 +141,30 @@ html.phone .viewall{display:none}
 .hint a{color:var(--red);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(123,30,43,.4)}
 .stage.live .fig2 a,.stage.live .hint a{pointer-events:auto}
 .pal{padding-top:16px;border-top:1px solid var(--ink)}
-.pal{text-align:center}.pal-stage{width:132px;margin:0 auto;text-align:left}
+.pal{text-align:center}.pal-stage{width:156px;margin:0 auto;text-align:left}
 .chip{margin:0;background:#fbf7f0;border:1px solid rgba(31,28,27,.14);box-shadow:0 1px 2px rgba(31,28,27,.08),0 6px 16px rgba(31,28,27,.08)}
 .chip[hidden]{display:none}
 .chip>div{aspect-ratio:1/0.85;border-bottom:1px solid rgba(31,28,27,.1)}
 .chip figcaption{display:flex;flex-direction:column;gap:1px;padding:8px 10px 10px;font-family:Helvetica,Arial,sans-serif}
-.chip b{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink)}.chip span{font-size:11px;color:var(--ink);font-variant-numeric:tabular-nums}.chip .pct{color:var(--red)}.chip em{font-style:normal;font-size:10.5px;line-height:1.35;color:var(--ink2);margin-top:2px}
+.chip b{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink)}.chip span{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}.chip .pct{color:var(--red)}.chip em{font-style:normal;font-size:12px;line-height:1.35;color:var(--ink2);margin-top:2px}
 .pal-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
 .pal-nav button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(123,30,43,.35);border-radius:50%;background:none;color:var(--red);font-size:20px;line-height:1;cursor:pointer;padding:0 0 2px}.pal-nav button:hover{background:var(--hover)}
 .pal-count{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center}
 .pal-note{margin:0 auto 16px;font-size:13px;font-style:italic;color:var(--ink2);max-width:52ch}
+.mark{display:inline-flex;align-items:center;min-height:44px}
+.intro .skip a,.hint a,.cv,.rows a,.leaf h3 a{padding:10px 0;margin:-10px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cv{align-self:flex-start;color:var(--red);text-decoration:none;font-size:var(--fs-pbody,17px)}.cv:hover{text-decoration:underline;text-underline-offset:4px}
+.legend button.soon{color:var(--ink2);border-style:dashed;border-color:rgba(31,28,27,.3)}.legend button.soon::after{content:" \00b7  soon";font-size:.8em}
+.lab.soon{cursor:default}.lab.soon b{color:var(--ink2)}
+html.short .intro>.plate-no{display:none}
+html.short .intro h1{font-size:34px!important;margin-bottom:8px!important}
+html.short .intro>.meta{margin-bottom:10px!important}html.short .intro .loc{font-size:13px!important}
+html.short .intro p.lede{font-size:14.5px!important;line-height:1.45!important;max-width:none!important}
+html.short .intro .skip{margin-top:8px;font-size:13px!important}
+html.short .caption{display:none}
+html.short .fig2{top:calc(var(--nav,51px) + 16px);bottom:auto;max-width:36vw}html.short .fig2 p{font-size:14px}
+html.tiny .caption,html.tiny .intro>.plate-no{display:none}
 .legend button.on{background:var(--red);border-color:var(--red);color:var(--paper2)}
 .credit{margin:0;font-style:italic;font-size:var(--fs-cap,12px);line-height:1.45;color:var(--ink2)}
 @media (max-width:400px){.nav nav a{padding:0 6px;font-size:var(--fs-navlink,14px)}.mark{font-size:var(--fs-mark,16px)}}@media (max-width:360px){.nav nav a{padding:0 4px;font-size:13px}.mark{font-size:15px}.nav{padding-left:14px;padding-right:14px}}
@@ -196,6 +182,7 @@ html.phone .viewall{display:none}
  <nav aria-label="Main"><a href="#explore" id="work-link">Projects</a><a href="#contact">Contact</a><a href="#build">BTS</a></nav>
 </header>
 
+<main id="main">
 <section id="journey" aria-label="Scroll journey into the brain">
  <div class="stage" id="stage">
   <div id="view"><div id="plate">
@@ -219,7 +206,7 @@ html.phone .viewall{display:none}
    <p class="lede" data-k="x:intro-text">Biomedical engineer by training, product manager by profession, artist by passion. The thread through all three is creative problem solving, sharpened in each field and always aimed at making life better, for me and for the people around me.</p>
    <p class="skip" data-k="x:intro-skip">Scroll to view my projects or <a href="#product" id="skip-link">click here to skip to my work</a></p>
   </div>
-  <div class="fig2" id="fig2" data-fig><p class="plate-no" data-k="x:brain-label">What I do</p><p><span class="dk" data-k="x:brain-text-laptop">Nothing I learn is ever wasted. An engineer&rsquo;s rigor, a product manager&rsquo;s judgment, an artist&rsquo;s eye and a maker&rsquo;s patience find their way into every project I take on. Drag the brain to turn it, and select a region to see the work.</span><span class="ph" data-k="x:brain-text-phone">Nothing I learn is ever wasted. An engineer&rsquo;s rigor, a product manager&rsquo;s judgment, an artist&rsquo;s eye and a maker&rsquo;s patience find their way into every project I take on.</span></p><a class="viewall" href="#projects">View all</a></div>
+  <div class="fig2" id="fig2" data-fig><h2 class="plate-no" data-k="x:brain-label">What I do</h2><p><span class="dk" data-k="x:brain-text-laptop">Nothing I learn is ever wasted. An engineer&rsquo;s rigor, a product manager&rsquo;s judgment, an artist&rsquo;s eye and a maker&rsquo;s patience find their way into every project I take on. Drag the brain to turn it, and select a region to see the work.</span><span class="ph" data-k="x:brain-text-phone">Nothing I learn is ever wasted. An engineer&rsquo;s rigor, a product manager&rsquo;s judgment, an artist&rsquo;s eye and a maker&rsquo;s patience find their way into every project I take on.</span></p><a class="viewall" href="#projects">View all</a></div>
   <p class="caption" id="cap" data-k="x:caption">A woman at her desk in a library. Engraving by I. Taylor, 1765. Wellcome Collection, public domain.</p>
   <p class="hint" id="hint"><span data-k="x:brain-hint">Scroll to view each project area. Select an area to expand on details</span>, or <a href="#projects">view all</a></p>
   <div class="legend" id="legend" aria-label="Brain regions"></div>
@@ -233,10 +220,10 @@ html.phone .viewall{display:none}
   <!-- On hold with the frame: Frame: Louis XIV-style frame, British, 1720–30, The Metropolitan Museum of Art (public domain). -->
  </div>
 </section>
+</main>
 
-<div id="write" data-lenis-prevent role="region" aria-label="Writing mode" hidden><div class="head"><h4>Writing mode</h4><button type="button" id="writeMin">Hide</button></div><div class="body"><p>Click any outlined text and type. This includes the pages behind each brain region. Changes are saved on this device only, so visitors won&rsquo;t see them until you send them to Claude.</p><p id="writeCount"></p><div class="row"><button type="button" id="writeCopy">Copy changes</button><button type="button" id="writeUndo">Undo all</button><button type="button" id="writeDone">Done</button></div><textarea id="writeOut" readonly hidden aria-label="Changes to send"></textarea></div></div>
-<div id="tune" data-lenis-prevent role="region" aria-label="Spacing panel"><div class="head"><h4>Spacing panel</h4><button type="button" id="tuneMin" aria-expanded="true">Hide</button></div><div class="body"><p class="mode" id="tuneMode"></p><div id="tuneRows"></div><div class="row"><button type="button" id="tuneCopy">Copy settings</button><button type="button" id="tuneReset">Reset this layout</button><button type="button" id="tuneClose">Close</button></div><textarea id="tuneOut" readonly aria-label="Settings to send"></textarea></div></div>
-<div class="sheet" id="sheet" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+
+<div class="sheet" id="sheet" data-lenis-prevent role="region" aria-labelledby="sheetTitle">
  <div id="sheetBody"></div>
 </div>
 
@@ -248,21 +235,22 @@ html.phone .viewall{display:none}
 {
 const R=[
  {id:'frontal',me:'As Senior Product Manager at PowerSchool, I own the strategy and roadmap for Professional Learning, Premium Library and Perform Enterprise, the products K-12 districts use to manage educators&rsquo; professional development, serving more than 14M students across 40+ U.S. states and Canadian provinces.',br:'planning and decisions',hash:'product',en:'Frontal lobe',act:'Product Management',a:[0.466, 0.107, 0.481],n:[0.171, 0.448, 0.878],
-  sections:[{h:'Experience',rows:[['2026 – now','Senior Product Manager','PowerSchool, California<br><a href="https://www.powerschool.com/products/talent-management/educator-support/" target="_blank" rel="noopener" style="color:var(--red)">Link to PowerSchool&rsquo;s Educator Support suite of products</a>'],['2022 – 26','Product Manager','PowerSchool, Bangalore, India'],['2020 – 23','Program Director, INCOSE Three Rivers Chapter','Grew chapter engagement 20% in six months through speaker events and working groups with Pittsburgh-area industry leaders'],['2019 – 22','Systems Engineer','Smith & Nephew, Pittsburgh. Usability testing with surgeons under IEC 62366, and test protocols for 60+ features of Class II medical devices to ISO 13485, IEC 62304 and FDA requirements']]},
+  sections:[{h:'Experience',rows:[['2026 – now','Senior Product Manager','PowerSchool, California<br><a href="https://www.powerschool.com/products/talent-management/educator-support/" target="_blank" rel="noopener" style="color:var(--red)">Link to PowerSchool&rsquo;s Educator Support suite of products<span class="sr"> (opens in a new tab)</span></a>'],['2022 – 26','Product Manager','PowerSchool, Bangalore, India'],['2020 – 23','Program Director, INCOSE Three Rivers Chapter','Grew chapter engagement 20% in six months through speaker events and working groups with Pittsburgh-area industry leaders'],['2019 – 22','Systems Engineer','Smith & Nephew, Pittsburgh. Usability testing with surgeons under IEC 62366, and test protocols for 60+ features of Class II medical devices to ISO 13485, IEC 62304 and FDA requirements']]},
   {h:'Selected work',rows:[['2026','External PD credit workflow','Led discovery through go-to-market for a redesigned credit workflow with up to 10 pre-approvers and 10 credit approvers, closing a gap for clients representing 5.3% of ARR and retiring a costly, high-risk legacy system'],['2026','Compliance and recertification training','Replaced spreadsheet tracking with rule-based enrollment, due dates, reminders and completion reports, saving each admin an estimated 20 minutes a day'],['In progress','Accessibility remediation','Leading WCAG 2.1 AA remediation across Professional Learning and Perform Enterprise to meet ADA Title II requirements by April 2027, protecting 5%+ of product-line revenue'],['2022 – 26','Course search and registration','Redesigned search, filters and registration with UX and sales, guided by funnel analysis: conversion rose from 9% to 20% and catalog search time fell 42%'],['2022 – 26','Bulk course release','Launched bulk release in Premium Library, cutting release time by 15+ hours so new content reaches catalogs faster'],['2022 – 26','Client health and quality','Saved $1M in attrition costs with client-health strategies and cut the defect backlog 86% by streamlining triage with support and engineering'],['2023','Revenue growth','Grew revenue 142% by prioritizing the roadmap around key clients&rsquo; top pain points; team and company awards in 2023 and 2024, client satisfaction up 15%']]},
   {h:'Skills',solo:1,rows:[['','Product strategy and vision','Product lifecycle management, market and competitor research, ROI and price analysis'],['','Customer and user focus','Voice of the customer, discovery interviews, journey mapping, usability testing, funnel analysis'],['','Prioritization and planning','Backlog and release management, trade-off and SWOT analysis, RICE and MoSCoW'],['','Execution and outcomes','Go-to-market, data-driven decisions, product analytics, OKRs, impact analysis'],['','Business impact','Customer retention and satisfaction (NPS), revenue growth, operational efficiency, process improvements']]}]},
- {id:'crafts',me:'Things I make by hand',br:'movement and the hands',hash:'crafts',en:'Motor cortex',act:'Crafts',a:[0.063, 0.553, 0.328],n:[0.568, 0.724, 0.391]},
+ {id:'crafts',soon:1,me:'Things I make by hand',br:'movement and the hands',hash:'crafts',en:'Motor cortex',act:'Crafts',a:[0.063, 0.553, 0.328],n:[0.568, 0.724, 0.391]},
  {id:'parietal',me:'Things I&rsquo;ve built with AI, from quick experiments to finished tools',br:'systems and spatial thinking',hash:'ai',en:'Parietal lobe',act:'AI projects',a:[-0.237, 0.333, 0.467],n:[-0.298, 0.771, 0.563],
   sections:[{h:'Selected work',rows:[['2026','This portfolio','Designed and built with Claude. The image by I. Taylor zooms into a hand-hatched 3D brain, and each region opens a different side of my work. Built with Three.js, GSAP and Lenis, with separate experiences for phone and desktop'],['2026','Yummeroo','An AI-powered family recipe app, built with Claude and Muse. An agent workflow turns saved Instagram recipe reels into a searchable app: a scheduled Claude agent syncs every 6 hours and standardizes 190+ ingredients and their regional names. A safety check blocks bad data, every run produces a report, and user data stays on-device with no accounts'],['Ongoing','AI workflows for product management','Agents and workflows in Microsoft Copilot, Perplexity and Atlassian Rovo for market research, competitor analysis, documentation, release notes, acceptance testing and impact analysis, saving about 3 hours a week. I also prototype proposed features with AI to make conversations with engineers, stakeholders and customers concrete.']]}]},
- {id:'temporal',me:'Music I&rsquo;ve made',br:'sound and memory',hash:'music',plate:'VI',en:'Temporal lobe',la:'Lobus temporalis',act:'Music',fn:'Hearing, language and memory: recognising a voice, a melody, a phrase heard once before.',a:[-0.201, -0.212, 0.652],n:[0.303, 0.625, 0.719]},
- {id:'art',me:'Paintings, drawings and visual and digital work',br:'vision',hash:'art',en:'Occipital lobe',act:'Art',a:[-0.749, -0.07, 0.453],n:[-0.706, 0.16, 0.69]},
+ {id:'temporal',soon:1,me:'Music I&rsquo;ve made',br:'sound and memory',hash:'music',plate:'VI',en:'Temporal lobe',la:'Lobus temporalis',act:'Music',fn:'Hearing, language and memory: recognising a voice, a melody, a phrase heard once before.',a:[-0.201, -0.212, 0.652],n:[0.303, 0.625, 0.719]},
+ {id:'art',soon:1,me:'Paintings, drawings and visual and digital work',br:'vision',hash:'art',en:'Occipital lobe',act:'Art',a:[-0.749, -0.07, 0.453],n:[-0.706, 0.16, 0.69]},
  {id:'hippo',me:'Where I studied and what I learned',br:'learning and memory',hash:'education',en:'Hippocampus',act:'Education',inside:true,a:[-0.047,-0.341,0.329],n:[0,0,1],
   sections:[{h:'Degrees',rows:[['2019','Master of Science, Biomedical Engineering','Carnegie Mellon University, School of Engineering, Pittsburgh, PA'],['2017','Bachelor of Engineering, Biomedical Engineering','SSN College of Engineering, Anna University, Chennai, India']]}]}
 ];
 const $=s=>document.querySelector(s);
 /* ---------- writing mode (#write): edit text in place, saved on this device, copied out to send ---------- */
+const EDIT_TOOLS=!!document.getElementById('tune'); // the public site ships without the editing panels
 let edits={},writeOn=false;
-try{edits=JSON.parse(localStorage.getItem('edits1')||'{}')||{};writeOn=false;localStorage.removeItem('writeOn');}catch(e){}
+if(EDIT_TOOLS)try{edits=JSON.parse(localStorage.getItem('edits1')||'{}')||{};writeOn=location.hash==='#write';localStorage.removeItem('writeOn');}catch(e){}
 function setR(k,v){const p=k.split(':'),r=R.find(x=>x.id===p[1]);if(!r)return;
  if(p[2]==='act'||p[2]==='me'){r[p[2]]=v;return;}
  if(p[2]==='s'&&r.sections&&r.sections[+p[3]]){const sec=r.sections[+p[3]];if(p[4]==='h')sec.h=v;else if(sec.rows[+p[5]])sec.rows[+p[5]][+p[6]]=v;}}
@@ -276,7 +264,7 @@ let W=0,H=0,S0=1,off0={x:0,y:0},desired=400,p=0,active=false;
 
 R.forEach((r,i)=>{
  const b=document.createElement('button');b.className='lab';b.type='button';b.dataset.i=i;
- b.innerHTML='<span class="in"><b>'+r.act+'</b><em>'+r.en+'</em></span>';
+ b.innerHTML='<span class="in"><b>'+r.act+'</b><em>'+r.en+(r.soon?' &middot; coming soon':'')+'</em></span>';if(r.soon){b.classList.add('soon');b.setAttribute('aria-disabled','true');}
  b.addEventListener('click',()=>go(i));
  b.addEventListener('mouseenter',()=>setHover(i));b.addEventListener('mouseleave',()=>setHover(-1));
  b.addEventListener('focus',()=>setHover(i));b.addEventListener('blur',()=>setHover(-1));
@@ -287,13 +275,14 @@ const ABOUT_CLICK=false; // clicking the woman opens "Who I am"; set true to tur
 if(!ABOUT_CLICK){const a=document.getElementById('aboutHit');a.removeAttribute('href');a.setAttribute('aria-hidden','true');a.style.pointerEvents='none';}
 // phone order for the chips and the scroll tour
 const ORDER=['frontal','parietal','hippo','temporal','art','crafts'].map(id=>R.findIndex(r=>r.id===id));
-const chips=[];ORDER.forEach(i=>{const l=document.createElement('button');l.type='button';l.textContent=R[i].act;l.addEventListener('click',()=>go(i));legend.appendChild(l);chips[i]=l;});
+const PAGES=ORDER.filter(i=>!R[i].soon); // areas with a page, in order
+const chips=[];ORDER.forEach(i=>{const l=document.createElement('button');l.type='button';l.textContent=R[i].act;if(R[i].soon){l.classList.add('soon');l.setAttribute('aria-disabled','true');l.setAttribute('aria-label',R[i].act+', coming soon');}l.addEventListener('click',()=>go(i));legend.appendChild(l);chips[i]=l;});
 const hasG=!!(window.gsap&&window.ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(hasG)gsap.registerPlugin(ScrollTrigger);
 
 const SHOW_FRAME=false; // gilded Met frame kept on hold: set true to bring it back
-let PHONE=false,T0=0,navH=68,bandB=0,FI={l:0,t:0,r:0,b:0};const frameEl=document.getElementById('frame');
+let PHONE=false,SHORT=false,COMPACT=false,BCX=0,T0=0,navH=68,bandB=0,FI={l:0,t:0,r:0,b:0};const frameEl=document.getElementById('frame');
 let FT=48;const FR={w:1028,h:911,il:177,it:175,ir:847,ib:727,cxT:465,cxB:561,cyL:573,cyR:597,sw:32};
 const frImg=new Image();if(SHOW_FRAME){frImg.onload=()=>drawFrame();frImg.src='frame.webp';}
 function drawFrame(){
@@ -333,6 +322,8 @@ function layout(){
  navH=document.querySelector('.nav').offsetHeight;document.documentElement.style.setProperty('--navh',navH+'px');
  const pad=W<600?20:Math.round(clamp(W*0.05,24,80));
  const vs=W<600||H>W*1.1;PHONE=vs;document.documentElement.classList.toggle('phone',vs);
+ SHORT=!vs&&H<520;COMPACT=vs||SHORT;document.documentElement.classList.toggle('short',SHORT);
+ document.documentElement.classList.toggle('tiny',vs&&H<620);
  stage.classList.toggle('vs',vs);
  stage.style.setProperty('--pad',pad+'px');stage.style.setProperty('--nav',navH+'px');
  FT=SHOW_FRAME?((typeof tget==='function'&&tget('--frame-t'))||(W<600?30:clamp(W*0.04,46,72))):0;
@@ -340,14 +331,14 @@ function layout(){
  // available wall area for the framed print
  let box;
  if(!vs){
-  L0=Math.round(clamp(W*0.43,400,780));T0=0;
+  L0=SHORT?Math.round(W*0.5):Math.round(clamp(W*0.43,400,780));T0=0;
   stage.style.setProperty('--iw',Math.round(L0-pad-clamp(W*0.04,32,72))+'px');
-  box={x:L0,y:navH+Math.round(pad*0.5),w:W-L0-pad,h:H-navH-pad};
+  box={x:L0,y:navH+Math.round(pad*(SHORT?0.3:0.5)),w:W-L0-pad,h:H-navH-pad*(SHORT?0.6:1)};
  }else{
   L0=0;stage.style.setProperty('--iw','auto');
-  const capH=cap.offsetHeight,ib=16+capH+14;stage.style.setProperty('--intro-b',ib+'px');
+  const capH=getComputedStyle(cap).display==='none'?0:cap.offsetHeight,ib=16+capH+(capH?14:0);stage.style.setProperty('--intro-b',ib+'px');
   T0=ib+intro.offsetHeight+16;
-  box={x:pad,y:navH+16,w:W-2*pad,h:Math.max(160,H-navH-16-T0)};
+  box={x:pad,y:navH+16,w:W-2*pad,h:Math.max(110,H-navH-16-T0)};
  }
  // frame takes the print's own proportions, so the whole engraving shows
  let CB={x:20,y:720,w:IW-64,h:IH-756};const lip=FT*1.6;
@@ -371,7 +362,9 @@ function layout(){
  // brain band: below the nav and top label, above the explainer text
  const fh=fig2.offsetHeight;
  let top,bot,maxW;
- if(W<600){top=navH+16+fh+24;bot=H-80;maxW=W*0.9;}
+ BCX=W/2;
+ if(vs){top=navH+16+fh+24;bot=H-80;maxW=W*0.9;}
+ else if(SHORT){top=navH+12;bot=H-72;const fw=fig2.offsetWidth;BCX=Math.round(pad+fw+(W-pad-fw)/2);maxW=W-fw-3*pad;}
  else{const col=W>=1200?240:W>=900?190:132;top=navH+12+52+24;bot=H-fh-48;maxW=W-2*(col+(W>=900?64:36));}
  bandB=bot;
  {const hn=document.getElementById('hint'),half=Math.max(200,Math.min(maxW,(bot-top)/0.82,880))*0.41;hn.style.top=(vs?Math.max(navH+12+fh,Math.round((top+bot)/2-half-hn.offsetHeight-14)):Math.round((top+bot)/2+half+12))+'px';}
@@ -395,7 +388,7 @@ function update(){
  const a=sm(0.06,0.5,p),b=sm(0.38,0.58,p),c=sm(0.56,0.7,p);
  const S1=desired*0.46/CRAN.w;
  const S=S0*Math.pow(S1/S0,a);
- const hx=lerp(off0.x+CRAN.x*S0,W/2,a),hy=lerp(off0.y+CRAN.y*S0,brainY,a);
+ const hx=lerp(off0.x+CRAN.x*S0,BCX,a),hy=lerp(off0.y+CRAN.y*S0,brainY,a);
  plate.style.transform='translate('+(hx-CRAN.x*S)+'px,'+(hy-CRAN.y*S)+'px) scale('+S+')';
  plate.style.opacity=1-c;
  const ob=sm(0.22,0.3,p);{const k=1-sm(0,0.6,a);for(const [v,x] of [['--L',FI.l],['--T',FI.t],['--R',FI.r],['--B',FI.b]])stage.style.setProperty(v,((x+FT*0.8)*k).toFixed(1)+'px');frameEl.style.opacity=(k*k*k).toFixed(3);frameEl.style.left=(FI.l*k).toFixed(1)+'px';frameEl.style.top=(FI.t*k).toFixed(1)+'px';frameEl.style.width=(W-(FI.l+FI.r)*k).toFixed(1)+'px';frameEl.style.height=(H-(FI.t+FI.b)*k).toFixed(1)+'px';}
@@ -413,6 +406,8 @@ function update(){
  gl.style.pointerEvents=active?'auto':'none';gl.style.touchAction=PHONE?'pan-y':'none';
  const lo=sm(0.64,0.74,p);labOpacity=lo;
  legend.style.opacity=lo;legend.style.pointerEvents=active?'auto':'none';
+ if(was!==active||update.first!==true){update.first=true;const t=active?0:-1;labs.forEach(l=>l.tabIndex=(active&&!COMPACT)?0:-1);chips.forEach(c=>c.tabIndex=t);fig2.querySelectorAll('a').forEach(a=>a.tabIndex=t);document.querySelectorAll('#hint a').forEach(a=>a.tabIndex=t);}
+ {const sk=$('#skip-link');if(sk)sk.tabIndex=p>0.15?-1:0;}
  if(was&&!active){setHover(-1);turned=false;}
 }
 
@@ -455,7 +450,7 @@ function focusI(){return hover>=0?hover:tour;}
 let shown=-1;
 function setHover(i){if(i===hover)return;hover=i;showFocus();}
 function showFocus(){const i=focusI();if(i===shown)return;shown=i;labs.forEach((l,j)=>l.classList.toggle('on',j===i));chips.forEach((l,j)=>l.classList.toggle('on',j===i));
- if(i>=0&&W<600){const c=chips[i];legend.scrollTo({left:c.offsetLeft-(legend.clientWidth-c.offsetWidth)/2,behavior:reduce?'auto':'smooth'});}
+ if(i>=0&&COMPACT){const c=chips[i];legend.scrollTo({left:c.offsetLeft-(legend.clientWidth-c.offsetWidth)/2,behavior:reduce?'auto':'smooth'});}
  if(group)recolor();}
 function facing(){let best=-1,bz=-2;R.forEach((r,i)=>{if(r.inside)return;const z=new THREE.Vector3(...r.n).applyQuaternion(group.quaternion).z;if(z>bz){bz=z;best=i;}});return best;}
 
@@ -501,11 +496,11 @@ gl.addEventListener('pointerdown',e=>{drag={x:e.clientX,yy:e.clientY,y0:dragYaw,
 gl.addEventListener('pointercancel',()=>{drag=null});
 gl.addEventListener('pointermove',e=>{
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-(drag.yy??e.clientY);if(Math.abs(dx)>4||Math.abs(dy)>4){drag.moved=true;}if(!PHONE){turned=true;dragYaw=drag.y0+dx*0.008;}}
- if(!active||!group||W<600)return;const i=pick(e);setHover(i);
+ if(!active||!group||COMPACT)return;const i=pick(e);setHover(i);
  gl.style.cursor=drag?'grabbing':(i>=0?'pointer':'grab');
 });
 gl.addEventListener('pointerup',e=>{const moved=drag&&drag.moved;drag=null;if(!moved&&active){const i=pick(e);if(i>=0)go(i);}});
-gl.addEventListener('pointerleave',()=>{if(W>=600)setHover(-1)});
+gl.addEventListener('pointerleave',()=>{if(!COMPACT)setHover(-1)});
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
 
 function loop(t){
@@ -525,17 +520,17 @@ function loop(t){
 }
 const SLOT={parietal:[-1,-0.5],hippo:[-1,0.75],frontal:[0,0],crafts:[1,-0.8],art:[1,0.1],temporal:[1,1]};
 function drawLabels(){
- if(labOpacity<=0.01||W<600){labs.forEach(l=>{l.style.opacity=0;l.style.pointerEvents='none'});leaders.innerHTML='';
+ if(labOpacity<=0.01||COMPACT){labs.forEach(l=>{l.style.opacity=0;l.style.pointerEvents='none'});leaders.innerHTML='';
   const fi=focusI();
-  if(W<600&&labOpacity>0.01&&fi>=0){group.updateMatrixWorld();const r=R[fi],v=new THREE.Vector3(...r.a);group.children[0].localToWorld(v);const q=v.project(camera);const x=(q.x+1)/2*W,y=(1-q.y)/2*H,rx=Math.max(18,desired*brainScale*0.09),o=labOpacity.toFixed(2);
-   const txt=r.inside?r.en+', deep inside':r.en,tx=clamp(x,90,W-90),ty=r.inside?y+rx*0.58+18:y+22;
+  if(COMPACT&&labOpacity>0.01&&fi>=0){group.updateMatrixWorld();const r=R[fi],v=new THREE.Vector3(...r.a);group.children[0].localToWorld(v);const q=v.project(camera);const x=(q.x+1)/2*W,y=(1-q.y)/2*H,rx=Math.max(18,desired*brainScale*0.09),o=labOpacity.toFixed(2);
+   const txt=(r.inside?r.en+', deep inside':r.en)+(r.soon?' \u00b7 coming soon':''),tx=clamp(x,90,W-90),ty=r.inside?y+rx*0.58+18:y+22;
    let g=r.inside?'<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+(rx*0.58).toFixed(1)+'" fill="rgba(123,30,43,.28)" stroke="#7b1e2b" stroke-width="1.4" stroke-dasharray="4 3" opacity="'+o+'"/>':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="#5f1d26" stroke="#ede2d1" stroke-width="1.5" opacity="'+o+'"/>';
    g+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="15" fill="#7b1e2b" stroke="#ede2d1" stroke-width="4" paint-order="stroke" stroke-linejoin="round" opacity="'+o+'">'+txt+'</text>';
    leaders.innerHTML=g;}
   return;}
  group.updateMatrixWorld();
  const inner=group.children[0];
- const cx=W/2,cy=brainY,half=desired*0.5*brainScale,gap=Math.min(120,desired*0.24);
+ const cx=BCX,cy=brainY,half=desired*0.5*brainScale,gap=Math.min(120,desired*0.24);
  let svg='';
  R.forEach((r,i)=>{
   const v=new THREE.Vector3(...r.a);inner.localToWorld(v);const s2=v.project(camera);
@@ -561,7 +556,7 @@ function drawLabels(){
 
 /* ---------- pages ---------- */
 const sheet=$('#sheet'),body=$('#sheetBody');
-function go(i){const r=R[i];if(!r.hash){sel=i;recolor();setTimeout(()=>{sel=-1;recolor()},900);return;}location.hash=r.hash;}
+function go(i){const r=R[i];if(!r.hash||r.soon){sel=i;recolor();setTimeout(()=>{sel=-1;recolor()},900);return;}location.hash=r.hash;}
 const K=(k,v)=>'<span data-k="'+k+'">'+v+'</span>';
 function rowsHTML(rows,solo){return '<ul class="rows'+(solo?' solo':'')+'">'+rows.map(x=>{const kk=f=>Array.isArray(x[4])?x[4][f]:x[4]?x[4]+':'+f:null,w=(f)=>kk(f)?K(kk(f),x[f]):x[f];return '<li'+(x[3]?' class="ph"':'')+'>'+(solo?'':(x[3]?'<span class="ph-tag">Placeholder</span>':'<span class="yr">'+w(0)+'</span>'))+'<div><strong>'+w(1)+'</strong><span>'+w(2)+'</span></div></li>'}).join('')+'</ul>';}
 const BACK='<a class="back" href="#explore"><span aria-hidden="true">&larr;</span> Back to projects</a>';
@@ -570,19 +565,20 @@ function regionPage(i){
  const r=R[i];
  const secs=r.sections||[{h:'Selected work',rows:[['','First project','One line on what you made and why it matters',1],['','Second project','Medium, year and a short note',1],['','Third project','A link, a clip or a photo will sit here',1]]}];
  const hasPh=secs.some(x=>x.rows.some(y=>y[3]));
- const o=ORDER.indexOf(i),n=ORDER[(o+1)%ORDER.length],pv=ORDER[(o+ORDER.length-1)%ORDER.length];
- return '<article class="leaf">'+BACK+'<div class="side"><h2 id="sheetTitle" tabindex="-1" style="margin:0;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif">'+K('r:'+r.id+':act',r.act)+'</h2>'+(r.id==='frontal'?'<p class="fn">'+K('r:'+r.id+':me',r.me)+'</p><a class="cv" href="resume.pdf" target="_blank" rel="noopener">View r&eacute;sum&eacute;</a>':'')+'</div>'+
+ const o=PAGES.indexOf(i),n=PAGES[(o+1)%PAGES.length],pv=PAGES[(o+PAGES.length-1)%PAGES.length];
+ return '<article class="leaf">'+BACK+'<div class="side"><h2 id="sheetTitle" tabindex="-1" style="margin:0;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif">'+K('r:'+r.id+':act',r.act)+'</h2>'+(r.id==='frontal'?'<p class="fn">'+K('r:'+r.id+':me',r.me)+'</p><a class="cv" href="resume.pdf" target="_blank" rel="noopener">View r&eacute;sum&eacute;<span class="sr"> (PDF, opens in a new tab)</span></a>':'')+'</div>'+
  (!r.sections?WIP:'<div>'+secs.map((x,k)=>'<h3'+(k?' style="margin-top:48px"':'')+'>'+K('r:'+r.id+':s:'+k+':h',x.h)+'</h3>'+rowsHTML(x.rows.map((y,j)=>[y[0],y[1],y[2],y[3],'r:'+r.id+':s:'+k+':r:'+j]),x.solo)).join('')+(hasPh?'<p class="note">Rows marked placeholder are waiting for real projects</p>':'')+'</div>')+
  '<nav class="pager" aria-label="More areas"><a class="next prev" href="#'+R[pv].hash+'"><span class="la"><span aria-hidden="true">&larr;</span>Previous</span><b>'+R[pv].act+'</b></a><a class="next" href="#'+R[n].hash+'"><span class="la">Next<span aria-hidden="true">&rarr;</span></span><b>'+R[n].act+'</b></a></nav></article>';
 }
 function projectsPage(){
- const areas=ORDER.map(i=>R[i]).filter(r=>!r.inside);
+ const areas=PAGES.map(i=>R[i]).filter(r=>!r.inside);
  return '<article class="leaf" style="display:block">'+BACK+'<h2 id="sheetTitle" tabindex="-1" style="margin:0 0 48px;font:500 var(--fs-ptitle,clamp(44px,6vw,72px))/1 Cormorant Garamond,serif">'+K('x:work-title','At a Glance')+'</h2>'+
  areas.map((r,k)=>{const rows=r.sections?r.sections.flatMap((x,k)=>x.h==='Selected work'?x.rows.map((y,j)=>[y[0],y[1],'',y[3],['r:'+r.id+':s:'+k+':r:'+j+':0','r:'+r.id+':s:'+k+':r:'+j+':1',null]]):[]):[];
   return '<section style="margin-top:'+(k?48:0)+'px"><h3 style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><span>'+r.act+'</span><a href="#'+r.hash+'" style="font:17px/1 EB Garamond,serif;color:var(--red)">View details</a></h3>'+(r.sections?rowsHTML(rows):'<p class="fn" data-k="x:work-wip">Work in progress. This area is being updated with a view of all my projects. Stay tuned</p>')+'</section>';}).join('')+
  '</article>';
 }
 const RN=[
+ ['1.4','7 December 2026',['Accessibility and layout pass: keyboard focus only lands on things you can see, open pages keep focus with them, clearer headings and page titles, larger text and tap areas','Layouts for phones turned sideways, zoomed-in laptops, the smallest phones and upright tablets','Music, Art and Crafts stay mapped on the brain but are marked coming soon until there is work to show','Editing tools removed from the public site']],
  ['1.3','6 December 2026',['Previous and Next links on every area page, in one shared order, and work-in-progress pages for Crafts, Music and Art','Inner pages restyled from a Claude Design board: dotted dividers and burgundy navigation','A shortcut to my work on the opening screen, an At a Glance overview, a r&eacute;sum&eacute; download and this page']],
  ['1.2','5 December 2026',['A phone layout with its own scroll tour of each region, while laptops turn the brain by dragging','The brain now grows from a tiny sketch on her forehead as you scroll','A wider laptop layout, and the museum frame retired for a plain printed edge']],
  ['1.1','4 December 2026',['A 1765 engraving by I. Taylor that zooms into a hand-hatched 3D brain, where each region opens a different side of my work','Burgundy, black and beige palette, with every page filled in from my r&eacute;sum&eacute;','New design skills added to Claude: Unslop, Hallmark, Astryx, Hairline and Website Builder. Unslop&rsquo;s design pass tightened the spacing, type and colour','A spacing panel to tune the layout on phone and laptop separately']],
@@ -624,9 +620,9 @@ const TUNE=[
  ['Contact'],['--fs-ctitle','"Let&rsquo;s Connect!" size',24,72,'px'],
  ['Print'],...(SHOW_FRAME?[['--frame-t','Frame thickness',20,100,'px']]:[]),['--frame-scale','Print size',50,100,'%']];
 const tune=$('#tune'),tuneRows=$('#tuneRows'),tuneOut=$('#tuneOut');let tuneVals={desk:{},phone:{}};
-try{const v=JSON.parse(localStorage.getItem('tune9')||'null');if(v&&v.desk)tuneVals=v;}catch(e){}
+if(EDIT_TOOLS)try{const v=JSON.parse(localStorage.getItem('tune9')||'null');if(v&&v.desk)tuneVals=v;}catch(e){}
 const tmode=()=>(W<600||H>W*1.1)?'phone':'desk';
-const TBASE={desk:{'--fs-cap':'10px','--fs-mark':'20px','--lh-lede':'1.45','--fs-fig2':'17px','--fs-pbody':'16px','--fs-rowd':'15px'},phone:{'--sp-label':'6px','--fs-name':'32px','--sp-name':'12px','--sp-lines':'2px','--sp-meta':'12px','--fs-meta':'14px','--fs-lede':'15px','--lh-lede':'1.45','--fs-cap':'10px','--fs-mark':'17px'}};
+const TBASE={desk:{'--fs-cap':'12px','--fs-mark':'20px','--lh-lede':'1.45','--fs-fig2':'17px','--fs-pbody':'16px','--fs-rowd':'15px'},phone:{'--sp-label':'6px','--fs-name':'32px','--sp-name':'12px','--sp-lines':'2px','--sp-meta':'12px','--fs-meta':'14px','--fs-lede':'15px','--lh-lede':'1.45','--fs-cap':'12px','--fs-mark':'17px'}};
 const teff=()=>Object.assign({},TBASE[tmode()],tuneVals[tmode()]);
 const tget=(v)=>{const x=teff()[v];return x==null?null:parseFloat(x);};
 function applyVars(){const m=teff(),root=document.documentElement;for(const t of TUNE){if(t.length<2||t[0].startsWith('--frame'))continue;const v=t[0];if(m[v]!=null)root.style.setProperty(v,m[v]);else root.style.removeProperty(v);}}
@@ -651,9 +647,9 @@ function buildTune(){
   tuneRows.appendChild(l);
  }
 }
-$('#tuneCopy').addEventListener('click',()=>{const t=JSON.stringify(tuneVals);tuneOut.style.display='block';tuneOut.value=t;tuneOut.select();try{navigator.clipboard.writeText(t).then(()=>{$('#tuneCopy').textContent='Copied';setTimeout(()=>$('#tuneCopy').textContent='Copy settings',1500)}).catch(()=>{})}catch(e){}});
-$('#tuneReset').addEventListener('click',()=>{tuneVals[tmode()]={};applyTune();buildTune();});
-$('#tuneClose').addEventListener('click',()=>{tune.classList.remove('on');location.hash='top-of-page';});
+EDIT_TOOLS&&$('#tuneCopy').addEventListener('click',()=>{const t=JSON.stringify(tuneVals);tuneOut.style.display='block';tuneOut.value=t;tuneOut.select();try{navigator.clipboard.writeText(t).then(()=>{$('#tuneCopy').textContent='Copied';setTimeout(()=>$('#tuneCopy').textContent='Copy settings',1500)}).catch(()=>{})}catch(e){}});
+EDIT_TOOLS&&$('#tuneReset').addEventListener('click',()=>{tuneVals[tmode()]={};applyTune();buildTune();});
+EDIT_TOOLS&&$('#tuneClose').addEventListener('click',()=>{tune.classList.remove('on');location.hash='top-of-page';});
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent;};
 function refreshNames(){labs.forEach((l,i)=>l.querySelector('b').innerHTML=R[i].act);chips.forEach((c,i)=>c.textContent=plain(R[i].act));}
 function markEditable(){if(!writeOn)return;document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(k.startsWith('x:')&&edits[k]!=null&&el!==document.activeElement&&el.innerHTML!==edits[k])el.innerHTML=edits[k];el.contentEditable='true';el.spellcheck=true;});}
@@ -663,25 +659,26 @@ document.addEventListener('input',e=>{if(!writeOn)return;const el=e.target.close
  document.querySelectorAll('[data-k="'+k+'"]').forEach(o=>{if(o!==el)o.innerHTML=v;});
  try{localStorage.setItem('edits1',JSON.stringify(edits))}catch(err){}writeCount();});
 document.addEventListener('click',e=>{if(writeOn&&e.target.closest&&e.target.closest('[data-k]')&&e.target.closest('a,button'))e.preventDefault();},true);
-$('#writeCopy').addEventListener('click',()=>{const t=JSON.stringify(edits,null,1),o=$('#writeOut');o.hidden=false;o.value=t;o.select();try{navigator.clipboard.writeText(t).then(()=>{$('#writeCopy').textContent='Copied';setTimeout(()=>$('#writeCopy').textContent='Copy changes',1500)}).catch(()=>{})}catch(err){}});
-$('#writeUndo').addEventListener('click',()=>{if(!confirmUndo.armed){confirmUndo.armed=true;$('#writeUndo').textContent='Click again to undo all';setTimeout(()=>{confirmUndo.armed=false;$('#writeUndo').textContent='Undo all'},3000);return;}edits={};try{localStorage.removeItem('edits1')}catch(err){}location.reload();});
+EDIT_TOOLS&&$('#writeCopy').addEventListener('click',()=>{const t=JSON.stringify(edits,null,1),o=$('#writeOut');o.hidden=false;o.value=t;o.select();try{navigator.clipboard.writeText(t).then(()=>{$('#writeCopy').textContent='Copied';setTimeout(()=>$('#writeCopy').textContent='Copy changes',1500)}).catch(()=>{})}catch(err){}});
+EDIT_TOOLS&&$('#writeUndo').addEventListener('click',()=>{if(!confirmUndo.armed){confirmUndo.armed=true;$('#writeUndo').textContent='Click again to undo all';setTimeout(()=>{confirmUndo.armed=false;$('#writeUndo').textContent='Undo all'},3000);return;}edits={};try{localStorage.removeItem('edits1')}catch(err){}location.reload();});
 const confirmUndo={armed:false};
-$('#writeDone').addEventListener('click',()=>{writeOn=false;try{localStorage.removeItem('writeOn')}catch(err){}history.replaceState(null,'',location.pathname+location.search);location.reload();});
-$('#writeMin').addEventListener('click',()=>{const m=$('#write').classList.toggle('min');$('#writeMin').textContent=m?'Show':'Hide';});
-$('#tuneMin').addEventListener('click',()=>{const m=tune.classList.toggle('min');$('#tuneMin').textContent=m?'Show':'Hide';$('#tuneMin').setAttribute('aria-expanded',String(!m));});
+EDIT_TOOLS&&$('#writeDone').addEventListener('click',()=>{writeOn=false;try{localStorage.removeItem('writeOn')}catch(err){}history.replaceState(null,'',location.pathname+location.search);location.reload();});
+EDIT_TOOLS&&$('#writeMin').addEventListener('click',()=>{const m=$('#write').classList.toggle('min');$('#writeMin').textContent=m?'Show':'Hide';});
+EDIT_TOOLS&&$('#tuneMin').addEventListener('click',()=>{const m=tune.classList.toggle('min');$('#tuneMin').textContent=m?'Show':'Hide';$('#tuneMin').setAttribute('aria-expanded',String(!m));});
 function route(){
- const h=location.hash.slice(1);
- if(h==='write'||h==='edit'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);return;}
+ let h=location.hash.slice(1);if(R.some(r=>r.soon&&r.hash===h)){history.replaceState(null,'',location.pathname+location.search+'#explore');h='explore';}
+ if(!EDIT_TOOLS&&(h==='write'||h==='edit')){history.replaceState(null,'',location.pathname+location.search);return;}
  if(h==='write'){history.replaceState(null,'',location.pathname+location.search);startWrite();return;}
  if(h==='edit'){tune.classList.add('on');buildTune();if(lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0);return;}const i=R.findIndex(r=>r.hash&&r.hash===h);
  if(i>=0||h==='build'||h==='release'||h==='projects'){
   body.innerHTML=i>=0?regionPage(i):h==='projects'?projectsPage():releasePage();markEditable();sel=i;if(group)recolor();
-  if(!sheet.classList.contains('open')){lastFocus=document.activeElement;sheet.classList.add('open');document.body.style.overflow='hidden';if(lenis)lenis.stop();}
-  sheet.scrollTop=0;const st=$('#sheetTitle');if(st)st.focus({preventScroll:true});
+  if(!sheet.classList.contains('open')){lastFocus=document.activeElement;$('#main').inert=true;sheet.classList.add('open');document.body.style.overflow='hidden';if(lenis)lenis.stop();}
+  sheet.scrollTop=0;const st=$('#sheetTitle');if(st)st.focus({preventScroll:true});document.title=(st?st.textContent.trim():'')+' \u00b7 Lavanya Krishna';
  }else if(sheet.classList.contains('open')){
-  sheet.classList.remove('open');document.body.style.overflow='';if(lenis)lenis.start();sel=-1;if(group)recolor();
-  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+  sheet.classList.remove('open');$('#main').inert=false;document.body.style.overflow='';if(lenis)lenis.start();sel=-1;if(group)recolor();
+  if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
  }
+ if(!sheet.classList.contains('open'))document.title='Lavanya Krishna';
  if(h==='explore')toExplore();
  if(h==='top')setTimeout(()=>{if(lenis)lenis.scrollTo(0,{duration:2});else scrollTo({top:0,behavior:'smooth'});},30);
  if(h==='contact')setTimeout(()=>{const c=$('#contact');if(lenis)lenis.scrollTo(c,{duration:1.6});else c.scrollIntoView({behavior:'smooth'});},30);
